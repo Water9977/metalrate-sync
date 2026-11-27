@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogNav } from "../blog/blog-shell";
+import { BlogFooter, BlogNav } from "../blog/blog-shell";
 
 export const metadata: Metadata = {
   title: {
     absolute: "Precious Metals Shopify Apps: Reviews & Guides | MetalRate",
   },
   description:
-    "Compare top precious metal pricing apps for Shopify. Discover reliable alternatives, feature comparisons, and migration playbooks for jewelry dealers.",
+    "Compare precious metal pricing apps for Shopify in 2026. Review live rate feeds, preview diffs, stop-loss floors, bulk CSV workflows, and plan pricing.",
   alternates: { canonical: "/vs" },
   openGraph: {
     type: "website",
     title: "Precious Metals Shopify Apps: Reviews & Guides | MetalRate",
     description:
-      "Compare top precious metal pricing apps for Shopify. Discover reliable alternatives, feature comparisons, and migration playbooks for jewelry dealers.",
+      "Compare precious metal pricing apps for Shopify in 2026. Review live rate feeds, preview diffs, stop-loss floors, bulk CSV workflows, and plan pricing.",
     url: "https://metalratesync.com/vs",
     images: [
       {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Precious Metals Shopify Apps: Reviews & Guides | MetalRate",
     description:
-      "Compare top precious metal pricing apps for Shopify. Discover reliable alternatives, feature comparisons, and migration playbooks for jewelry dealers.",
+      "Compare precious metal pricing apps for Shopify in 2026. Review live rate feeds, preview diffs, stop-loss floors, bulk CSV workflows, and plan pricing.",
     images: ["/images/hero-feature.png"],
   },
 };
@@ -39,15 +39,15 @@ const breadcrumbsJsonLd = {
   itemListElement: [
     {
       "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://metalratesync.com",
+      position: 1,
+      name: "Home",
+      item: "https://metalratesync.com",
     },
     {
       "@type": "ListItem",
-      "position": 2,
-      "name": "Comparisons",
-      "item": "https://metalratesync.com/vs",
+      position: 2,
+      name: "Comparisons",
+      item: "https://metalratesync.com/vs",
     },
   ],
 };
@@ -55,21 +55,21 @@ const breadcrumbsJsonLd = {
 const COMPARISONS = [
   {
     slug: "best-shopify-gold-rate-apps",
-    title: "Best Shopify Apps for Live Gold Rates (2026 Rankings)",
+    title: "Best Shopify Apps for Live Gold & Precious Metal Rates (2026)",
     description:
-      "A comprehensive comparison benchmark of the top precious metal repricing tools for Shopify, evaluating API scale, preview protection, formula flexibility, and pricing.",
+      "A buyer's decision guide by store type: bullion dealers vs. by-weight jewelers vs. custom API builds vs. manual spreadsheets, plus when each Shopify App Store option fits.",
   },
   {
     slug: "shopify-precious-metals-apps",
     title: "Shopify Precious Metals Apps: 2026 Comparison & Benchmark",
     description:
-      "An objective breakdown of all 18 precious metal repricing apps on the Shopify App Store. Compare bulk sync reliability, preview before commit, stop-loss protection, and pricing.",
+      "A fact-checked November 2026 feature and pricing matrix covering GPE, MetalIQ, KaratSync, JewelSync, nFusion, Gold Feed Inc., Metal Updater, GoldPricer, Red Fox, SpotMetal, and MetalRate Sync.",
   },
   {
     slug: "gold-feed-alternative",
     title: "Gold Feed Inc Alternative for Shopify: Live Sync at Scale",
     description:
-      "Why bullion dealers and jewelry manufacturers are switching away from the 2.8-star incumbent Gold Feed Inc to MetalRate Sync for reliable bulk updates and audit trails.",
+      "An objective side-by-side breakdown comparing Gold Feed Inc. ($50/mo) and MetalRate Sync ($30-$50/mo), plus exact migration steps using variant_id CSV templates.",
   },
 ];
 
@@ -84,70 +84,111 @@ export default function ComparisonsIndexPage() {
       <main className="legal">
         <h1>Shopify Precious Metals Pricing App Comparisons</h1>
         <p className="legal-date">
-          Objective architectural reviews, competitor benchmarks, and migration guides
+          Verified November 2026 market research, pricing matrices, and
+          migration playbooks by Water Developments
         </p>
 
         <p>
-          Selecting an automated pricing tool for your Shopify store directly impacts your
-          gross margins, inventory safety, and customer trust. Unlike ordinary retail where
-          prices remain constant for seasons, precious metal e-commerce requires constant
-          synchronization against volatile live market feeds (Gold, Silver, Platinum, Palladium).
+          Choosing a precious metals pricing app on Shopify shapes your gross
+          margin, catalog accuracy, and daily workflow. Unlike general discount
+          or bulk-price editors, gold and bullion stores require spot rate
+          synchronization for Gold (XAU), Silver (XAG), Platinum (XPT), and
+          Palladium (XPD), reliable weight conversions, and safeguards against
+          stale or erroneous updates.
         </p>
 
         <p>
-          Unfortunately, many tools in the Shopify App Store were built on legacy architectures.
-          They update products one by one, hitting API limits and failing silently. When a
-          market rally happens, incomplete updates leave portions of your catalog underpriced,
-          allowing consumers to purchase below replacement cost.
+          The Shopify App Store category expanded sharply in 2026, with newer
+          entrants launching free tiers, price-breakup widgets, and preview
+          workflows alongside long-running tools such as Gold Feed Inc., GPE,
+          and nFusion. Meanwhile, some listings still omit dry-run previews,
+          force strict SKU formatting, or gate automated scheduling behind
+          higher tiers.
         </p>
 
-        <h2>Our Independent Testing &amp; Evaluation Criteria</h2>
+        <h2>How We Evaluate Precious Metals Apps</h2>
         <p>
-          We benchmark every competing precious metals application on Shopify across four
-          rigorous operational criteria:
+          Each comparison on this site separates verified Shopify App Store
+          listing facts (pricing, review counts, supported metals, and trial
+          terms checked in November 2026) from architectural mechanics. We
+          test how apps handle real catalog edge cases—such as un-SKU&apos;d
+          custom rings, mixed unit workflows, multi-thousand-variant exports,
+          and temporary spot-feed hiccups—rather than repeating generic
+          marketing bullet points:
         </p>
         <ul>
           <li>
-            <strong>Scale &amp; API Rate Limit Safety:</strong> Can the app push updates to
-            5,000+ variants without triggering 429 throttle timeouts or dropping rows silently?
+            <strong>Catalog Discovery &amp; Batch Mutation Safety:</strong>{" "}
+            Whether the tool handles stores above 2,000 variants using Shopify
+            Bulk Operations API discovery and batched{" "}
+            <code>productVariantsBulkUpdate</code> mutations (`250` variants per
+            call) rather than fragile one-by-one REST loops.
           </li>
           <li>
-            <strong>Preview Before Commit:</strong> Does the merchant receive a full dry-run
-            diff showing exact dollar changes before any mutation goes live on the storefront?
+            <strong>Preview Before Commit:</strong> Whether merchants inspect a
+            variant-level diff (old price, new price, % change) and commit the
+            exact snapshot approved rather than pushing blind updates.
           </li>
           <li>
-            <strong>Per-Variant Audit Logging:</strong> Does the tool record which spot feed
-            timestamp was used for every calculation, ensuring clear bookkeeping and order reconciliation?
+            <strong>Per-Variant Audit Logging:</strong> Whether every sync run
+            logs updated, skipped, and failed variants alongside the exact rate
+            snapshot used to compute prices.
           </li>
           <li>
-            <strong>Formula Flexibility:</strong> Does the system support karat purity fractions
-            (24K down to 10K), making charges ($ flat and % metal), wastage, and stop-loss floors?
+            <strong>SKU-Optional Onboarding &amp; Formula Depth:</strong>{" "}
+            Whether stores with custom or un-SKU&apos;d pieces can match by
+            permanent Shopify <code>variant_id</code> and configure purity
+            presets, making charges, wastage, markup, tax, rounding, and
+            stop-loss rate floors.
           </li>
         </ul>
 
-        <h2>Featured Comparisons &amp; Migration Guides</h2>
+        <h2>Comparison Guides &amp; Benchmarks</h2>
         {COMPARISONS.map((c) => (
           <section key={c.slug} style={{ marginBottom: "28px" }}>
             <h3 style={{ fontSize: "1.25rem", marginBottom: "8px" }}>
               <Link href={`/vs/${c.slug}`}>{c.title}</Link>
             </h3>
-            <p style={{ marginTop: "4px", color: "var(--text-muted, #555)" }}>
+            <p style={{ marginTop: "4px", color: "var(--muted)" }}>
               {c.description}
             </p>
           </section>
         ))}
 
-        <h2>Migration Assistance</h2>
+        <h2>Switching Without Disruption</h2>
         <p>
-          Transitioning from an incumbent tool like Gold Feed Inc, GPE, or custom scripts is
-          straightforward. Because MetalRate Sync identifies products using native Shopify IDs,
-          merchants never need to restructure existing SKUs or rebuild theme code.
+          Transitioning from Gold Feed Inc., GPE, or spreadsheet workflows never
+          requires restructuring SKUs or editing theme Liquid. MetalRate Sync
+          maps variants via permanent Shopify <code>variant_id</code> values
+          and lets you verify every price delta in a dry-run snapshot before
+          switching off your old app.
+        </p>
+
+        <h2>Explore Supporting Tools &amp; Documentation</h2>
+        <p>
+          Evaluating formulas before installing? Test your margins in the{" "}
+          <Link href="/calculator">live jewelry price calculator</Link>, review
+          how{" "}
+          <Link href="/features/storefront-ticker">
+            the storefront rate ticker
+          </Link>{" "}
+          and{" "}
+          <Link href="/features/bullion-repricing">
+            stop-loss bullion repricing
+          </Link>{" "}
+          work, or inspect the complete{" "}
+          <Link href="/docs">MetalRate Sync documentation</Link> and{" "}
+          <Link href="/guides/sell-gold-silver-bullion-shopify">
+            bullion dealer setup guide
+          </Link>
+          .
         </p>
 
         <p style={{ marginTop: "32px" }}>
           <Link href="/">&larr; Back to home</Link>
         </p>
       </main>
+      <BlogFooter />
     </>
   );
 }

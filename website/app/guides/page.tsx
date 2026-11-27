@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogNav } from "../blog/blog-shell";
+import { BlogFooter, BlogNav } from "../blog/blog-shell";
 
 export const metadata: Metadata = {
   title: {
     absolute: "Precious Metals Guides for Shopify Stores | MetalRate",
   },
   description:
-    "Comprehensive guides for selling gold, silver, and precious metals on Shopify. Master bullion repricing, high-risk merchant compliance, and jewelry math.",
+    "Operational guides for selling gold, silver, and bullion on Shopify. Master payment gateways, transit insurance, AML compliance, and jewelry pricing math.",
   alternates: { canonical: "/guides" },
   openGraph: {
     type: "website",
     title: "Precious Metals Guides for Shopify Stores | MetalRate",
     description:
-      "Comprehensive guides for selling gold, silver, and precious metals on Shopify. Master bullion repricing, high-risk merchant compliance, and jewelry math.",
+      "Operational guides for selling gold, silver, and bullion on Shopify. Master payment gateways, transit insurance, AML compliance, and jewelry math.",
     url: "https://metalratesync.com/guides",
     images: [
       {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Precious Metals Guides for Shopify Stores | MetalRate",
     description:
-      "Comprehensive guides for selling gold, silver, and precious metals on Shopify. Master bullion repricing, high-risk merchant compliance, and jewelry math.",
+      "Operational guides for selling gold, silver, and bullion on Shopify. Master payment gateways, transit insurance, AML compliance, and jewelry math.",
     images: ["/images/hero-feature.png"],
   },
 };
@@ -57,14 +57,14 @@ const GUIDES = [
     slug: "sell-gold-silver-bullion-shopify",
     title: "How to Sell Gold & Silver Bullion on Shopify (2026 Guide)",
     description:
-      "A complete operational playbook for bullion dealers: navigating high-risk merchant accounts, real-time spot repricing, checkout volatility locks, and armored transit insurance.",
+      "A complete operational playbook for bullion dealers: navigating high-risk merchant gateways, bank wire cash discounts, spot repricing with stop-loss floors, insured logistics, and FinCEN / IRS 8300 compliance.",
     cta: "Read Bullion Selling Guide",
   },
   {
     slug: "jewelry-pricing-formula",
     title: "The Commercial Jewelry Pricing Formula (Complete Guide)",
     description:
-      "Master the exact mathematical formula used by commercial jewelry manufacturers: fine metal content, karat purities, casting wastage allowances, making charges, and retail markup.",
+      "The complete reference manual with an embedded interactive pricing calculator: fine metal content, troy vs. avoirdupois math, karat purities, casting wastage, making charges, retail markup, tax, and psychological rounding.",
     cta: "Read Jewelry Pricing Guide",
   },
 ];
@@ -79,28 +79,61 @@ export default function GuidesIndexPage() {
       <BlogNav />
       <main className="legal">
         <h1>Precious Metals E-Commerce Guides</h1>
-        <p className="legal-date">Strategic operational playbooks for fine jewelry and bullion retailers</p>
-
-        <p>
-          Selling fine jewelry, coins, and physical bullion on Shopify demands specialized operational
-          knowledge that standard e-commerce tutorials never cover. Because commodity spot prices fluctuate
-          continuously across international markets (LBMA and COMEX), maintaining static catalog prices
-          exposes merchants to catastrophic margin losses during market rallies.
+        <p className="legal-date">
+          Operational playbooks and reference manuals by Water Developments
         </p>
 
         <p>
-          In addition, high-ticket precious metals transactions carry stringent compliance requirements.
-          Standard payment gateways like Stripe and Shopify Payments restrict investment-grade bullion bars
-          and coins, requiring specialized high-risk merchant underwriting, dual cash-discount checkout
-          structures, and strict Anti-Money Laundering (AML) reporting under FinCEN and IRS Form 8300 guidelines.
+          Selling fine jewelry, numismatic coins, and physical bullion on
+          Shopify requires specialized operational architecture that generic
+          e-commerce playbooks never cover. Commodity spot rates shift across
+          global sessions, meaning static product prices either expose thin
+          bullion margins to arbitrage during market rallies or leave catalog
+          items overpriced when spot pulls back.
         </p>
 
         <p>
-          Our comprehensive guides provide the exact blueprints, legal guardrails, and mathematical models
-          needed to run a profitable, scalable, and fully compliant precious metals e-commerce business.
-          Whether you are an independent bench jeweler pricing rings by karat and gram weight, or an
-          established coin dealership fulfilling wholesale bullion shipments, explore our in-depth guides below.
+          Beyond pricing math, high-ticket precious metals transactions carry
+          distinct payment, shipping, and regulatory rules. Standard payment
+          processors such as Stripe and Shopify Payments restrict
+          investment-grade bullion bars and sovereign coins, pushing coin and
+          bullion stores toward high-risk merchant underwriting, dual
+          wire/credit cash-discount pricing, third-party armored or registered
+          parcel insurance, and federal Anti-Money Laundering (AML) controls
+          under FinCEN 31 CFR Part 1027 and IRS Form 8300.
         </p>
+
+        <p>
+          These long-form reference guides pair real operational guardrails with
+          exact mathematical formulas. Whether you run an independent bench
+          studio pricing 14K and 18K pieces by gram weight, a South Asian bridal
+          brand working in tola or vori, or a bullion desk moving minted bars
+          and rounds, start with the guide matching your business model.
+        </p>
+
+        <h2>What You Will Learn in These Guides</h2>
+        <ul>
+          <li>
+            <strong>Bullion Payment &amp; Margin Architecture:</strong> How to
+            pair high-risk credit card gateways with Bank Wire and ACH cash
+            discounts so 2.9% card interchange fees never erase a 2% bullion
+            spread, plus how to configure per-gram stop-loss floors.
+          </li>
+          <li>
+            <strong>Insured Logistics &amp; Federal Compliance:</strong> Why
+            standard UPS and FedEx declared-value limits cap precious metals at
+            $1,000, when to ship via USPS Registered Mail ($50,000 coverage) vs.
+            Parcel Pro or Shipsurance, and how FinCEN 31 CFR Part 1027 and IRS
+            Form 8300 apply to dealers.
+          </li>
+          <li>
+            <strong>Full Commercial Jewelry Equations:</strong> How troy ounce
+            spot quotes convert to grams, tola, vori, and pennyweight, how
+            karat purities, casting wastage, making charges, retail markup, tax
+            inclusion, and psychological rounding interact, and how to test
+            changes interactively before syncing Shopify variants.
+          </li>
+        </ul>
 
         <div style={{ display: "grid", gap: "24px", marginTop: "32px" }}>
           {GUIDES.map((g) => (
@@ -140,10 +173,28 @@ export default function GuidesIndexPage() {
           ))}
         </div>
 
+        <h2>Further Reading &amp; Tools</h2>
+        <p>
+          Pair these reference manuals with our{" "}
+          <Link href="/calculator">standalone live rate calculator</Link>,
+          explore topic deep-dives on the{" "}
+          <Link href="/blog">MetalRate Sync blog</Link>, inspect{" "}
+          <Link href="/features/bullion-repricing">
+            bullion repricing &amp; stop-loss protection
+          </Link>
+          , or compare Shopify apps in our{" "}
+          <Link href="/vs/shopify-precious-metals-apps">
+            2026 Shopify precious metals app benchmark
+          </Link>
+          . Technical setup instructions live in the{" "}
+          <Link href="/docs">MetalRate Sync docs</Link>.
+        </p>
+
         <p style={{ marginTop: "40px" }}>
           <Link href="/">&larr; Back to home</Link>
         </p>
       </main>
+      <BlogFooter />
     </>
   );
 }

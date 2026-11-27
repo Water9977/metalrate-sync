@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { BlogCta, BlogNav } from "../../blog/blog-shell";
+import { BlogCta, BlogFooter, BlogNav } from "../../blog/blog-shell";
+import { CalculatorWidget, type RateItem } from "../../calculator/calculator-widget";
+import { getLiveRates } from "../../lib/rates";
 
 export const metadata: Metadata = {
   title: {
     absolute: "Jewelry Pricing Formula: Grams, Karats & Wastage | MetalRate",
   },
   description:
-    "Master the complete jewelry pricing formula: karat purity, gram weight, casting wastage, making charges, and retail markup with real commercial examples.",
+    "Commercial jewelry pricing manual with interactive calculator: troy oz math, karat purities, wastage, making charges, markup, tax & clean rounding.",
   alternates: { canonical: "/guides/jewelry-pricing-formula" },
   openGraph: {
     type: "article",
     title: "Jewelry Pricing Formula: Grams, Karats & Wastage | MetalRate",
     description:
-      "Master the complete jewelry pricing formula: karat purity, gram weight, casting wastage, making charges, and retail markup with real commercial examples.",
+      "Commercial jewelry pricing manual with interactive calculator: troy oz math, karat purities, wastage, making charges, markup, tax & clean rounding.",
     url: "https://metalratesync.com/guides/jewelry-pricing-formula",
     images: [
       {
@@ -28,23 +31,43 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jewelry Pricing Formula: Grams, Karats & Wastage | MetalRate",
     description:
-      "Master the complete jewelry pricing formula: karat purity, gram weight, casting wastage, making charges, and retail markup with real commercial examples.",
+      "Commercial jewelry pricing manual with interactive calculator: troy oz math, karat purities, wastage, making charges, markup, tax & clean rounding.",
     images: ["/images/hero-feature.png"],
   },
 };
 
+const DEFAULT_RATES: RateItem[] = [
+  { metal: "GOLD", pricePerOzt: 4017.99 },
+  { metal: "SILVER", pricePerOzt: 55.91 },
+  { metal: "PLATINUM", pricePerOzt: 1597.66 },
+  { metal: "PALLADIUM", pricePerOzt: 1249.71 },
+];
+
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "The Commercial Jewelry Pricing Formula: Karats, Grams, Wastage & Making Charges",
+  headline:
+    "The Commercial Jewelry Pricing Formula: Karats, Grams, Wastage, Markup & Tax",
   description:
-    "An authoritative mathematical guide for fine jewelry retailers and manufacturers to calculate cost of goods sold, labor markups, casting loss, and retail prices.",
+    "Complete commercial reference manual and interactive pricing calculator for jewelry manufacturers and Shopify stores: fine metal content, wastage, making charges, markup, and tax.",
   image: "https://metalratesync.com/images/hero-feature.png",
   datePublished: "2026-11-15",
-  dateModified: "2026-11-15",
+  dateModified: "2026-11-27",
   mainEntityOfPage: "https://metalratesync.com/guides/jewelry-pricing-formula",
-  author: { "@type": "Organization", name: "MetalRate Sync" },
-  publisher: { "@type": "Organization", name: "MetalRate Sync" },
+  author: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://metalratesync.com/images/logo.png",
+    },
+  },
 };
 
 const breadcrumbsJsonLd = {
@@ -81,7 +104,7 @@ const faqJsonLd = {
       name: "Why is gold priced by troy ounce instead of standard avoirdupois ounce?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The international bullion trade strictly uses troy ounces (31.1035 grams) rather than avoirdupois ounces (28.3495 grams). Pricing jewelry with standard ounces introduces an immediate 8.8% pricing shortfall on pure metal costs.",
+        text: "The international bullion trade strictly uses troy ounces (31.1035 grams) rather than avoirdupois ounces (28.3495 grams). Pricing jewelry with standard ounces introduces an immediate 8.8% to 9.7% pricing error on pure metal costs.",
       },
     },
     {
@@ -89,7 +112,7 @@ const faqJsonLd = {
       name: "How much wastage should a jeweler charge on custom casting?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Typical casting and bench wastage ranges between 2.0% and 6.0%. Complex micro-pavé stone settings or filigree work generate higher filing loss (5% to 8%), whereas machine-stamped plain bands average 1.5% to 2.5%.",
+        text: "Typical casting and bench wastage ranges between 2.0% and 6.0%. Complex micro-pave stone settings or filigree work generate higher filing loss (5% to 8%), whereas machine-stamped plain bands average 1.5% to 2.5%.",
       },
     },
     {
@@ -97,13 +120,21 @@ const faqJsonLd = {
       name: "Can I automate this exact formula in my Shopify store?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. MetalRate Sync allows merchants to define weight, karat purity, making charges, and wastage percentages across product variants, automatically updating retail prices whenever global spot rates change.",
+        text: "Yes. MetalRate Sync allows merchants to define weight, karat purity, making charges, wastage, markup, tax, and rounding across product variants, automatically updating retail prices when rates refresh.",
       },
     },
   ],
 };
 
-export default function JewelryPricingFormulaGuidePage() {
+export default async function JewelryPricingFormulaGuidePage() {
+  const live = await getLiveRates();
+  const rates: RateItem[] = live?.ticks
+    ? live.ticks.map((t) => ({
+        metal: t.metal,
+        pricePerOzt: parseFloat(t.price.replace(/,/g, "")) || 0,
+      }))
+    : DEFAULT_RATES;
+
   return (
     <>
       <script
@@ -121,56 +152,109 @@ export default function JewelryPricingFormulaGuidePage() {
       <BlogNav />
       <main className="legal">
         <h1>The Commercial Jewelry Pricing Formula (Complete Guide)</h1>
-        <p className="legal-date">Published November 15, 2026 &bull; Technical Manufacturing Guide &bull; 9 min read</p>
-
-        <p>
-          Unlike standard consumer products priced using simple keystone markups (Cost &times; 2),
-          fine jewelry pricing requires a sequential multi-variable equation. The market value of
-          the underlying raw commodity fluctuates daily on global commodities exchanges (LBMA and COMEX),
-          while production factors like alloy purities, metal casting loss, and hand craftsmanship
-          introduce compound cost layers.
+        <p className="legal-date">
+          Published November 15, 2026 &middot; Updated November 27, 2026 &middot;
+          Reference Manual &amp; Interactive Calculator by Water Developments
         </p>
 
         <p>
-          Pricing jewelry too low erodes manufacturing margins when spot gold rallies. Pricing too high
-          renders your catalog uncompetitive against agile online brands. This guide provides the
-          industry-standard mathematical formula used by commercial jewelers, wholesale manufacturers,
-          and e-commerce brands worldwide.
+          Standard retail products rely on static keystone markups (cost &times;
+          2). Fine jewelry behaves differently: raw metal accounts for a large
+          share of unit cost, global spot quotes shift every day, and
+          production adds sequential layers for alloy purity, casting loss,
+          bench craftsmanship, retail margin, tax, and storefront rounding.
         </p>
 
-        <h2>The Master Mathematical Equation</h2>
         <p>
-          Every piece of fine gold, silver, or platinum jewelry follows a four-part manufacturing cost
-          model before commercial retail gross margin is applied:
+          This reference manual documents the exact commercial equation—plus an
+          interactive pricing workbench right below so you can test weights,
+          karats, making charges, wastage, and markups against live rates before
+          deploying formulas to Shopify.
         </p>
 
-        <div className="formula-strip" style={{ margin: "20px 0 28px" }}>
+        <h2>The Complete 6-Stage Commercial Equation</h2>
+        <p>
+          Every gold, silver, platinum, or palladium jewelry SKU follows six
+          ordered calculation stages from raw commodity quote to final
+          storefront price:
+        </p>
+
+        <div className="formula-strip" style={{ margin: "20px 0 24px" }}>
           <code>
-            Retail Price = [ (<span className="f-hl">Weight &times; Purity &times; SpotPerGram</span>) + <span className="f-hl">Wastage</span> + <span className="f-hl">Making</span> ] &times; (1 + <span className="f-hl">Markup%</span>)
+            Final Price = Round( [ (<span className="f-hl">Weight &times; Purity &times; SpotPerGram</span>)
+            {" + "}
+            <span className="f-hl">Wastage</span> + <span className="f-hl">Making</span> ]
+            {" \u00d7 (1 + "}
+            <span className="f-hl">Markup%</span>
+            {") \u00d7 (1 + "}
+            <span className="f-hl">Tax%</span>) )
           </code>
         </div>
 
         <p>
-          You can test and visualize these variables in real time using our interactive{" "}
-          <Link href="/calculator">Jewelry &amp; Bullion Price Calculator</Link>.
+          Notice two strict ordering dependencies: wastage scales off raw fine
+          metal value (never off labor), and retail markup plus tax compound on
+          top of total manufacturing cost rather than raw bullion alone.
         </p>
 
-        <h2>1. Fine Metal Content &amp; Karat Purity</h2>
+        <h2>Interactive Commercial Jewelry Pricing Workbench</h2>
         <p>
-          Precious metals are quoted globally in US dollars per <strong>troy ounce (ozt)</strong>, which
-          equals exactly <strong>31.1035 grams</strong> (distinct from a grocery avoirdupois ounce of 28.3495 g).
-          To calculate the cost per gram of pure metal:
+          Adjust metal, purity preset, weight unit (Grams, Troy Ounces, Tola, or
+          Pennyweight), making charge mode, wastage %, and markup % below to
+          inspect the live step-by-step breakdown. (For standalone bookmarking,
+          this widget also lives on{" "}
+          <Link href="/calculator">/calculator</Link>; note that Vori weight
+          units, Tax %, rounding steps, and stop-loss floors live inside the
+          MetalRate Sync Shopify app itself.)
+        </p>
+
+        <CalculatorWidget initialRates={rates} />
+
+        <h2>Stage 1: Spot Price to Gram Conversion &amp; Weight Units</h2>
+        <p>
+          International precious metal desks (LBMA and COMEX) quote spot per{" "}
+          <strong>troy ounce (oz t)</strong>, equal to{" "}
+          <strong>31.1034768 grams</strong> (<code>31.1035 g</code>)—never
+          the <code>28.3495 g</code> avoirdupois ounce used for food and postal
+          scales. Dividing spot by 28.35 g inflates your gram cost by ~9.7%,
+          while multiplying backwards introduces an ~8.8% shortfall.
         </p>
 
         <div className="formula-strip" style={{ margin: "16px 0 24px" }}>
           <code>
-            Spot Price per Gram = <span className="f-hl">Spot Price per Troy Ounce / 31.1035</span>
+            Spot Price per Gram ={" "}
+            <span className="f-hl">Spot Price per Troy Ounce / 31.1035</span>
           </code>
         </div>
 
         <p>
-          Because pure 24-karat gold is too soft for everyday wear, jewelry is alloyed with copper,
-          silver, nickel, or zinc. The actual fine metal content depends strictly on the karat fraction:
+          Once you have the pure per-gram rate, convert any workshop scale unit
+          into grams using standard international constants:
+        </p>
+        <ul>
+          <li>
+            <strong>1 Troy Ounce (oz t):</strong> 31.1035 grams
+          </li>
+          <li>
+            <strong>1 Tola / 1 Vori (Bhori):</strong> 11.6638 grams
+          </li>
+          <li>
+            <strong>1 Pennyweight (dwt):</strong> 1.5552 grams (1/20 troy ounce)
+          </li>
+        </ul>
+
+        <h2>Stage 2: Fine Metal Content &amp; Karat Purity Factors</h2>
+        <p>
+          Pure 24K gold is rarely durable enough for prongs and daily-wear
+          shanks, so workshops alloy gold with copper, silver, zinc, or
+          palladium. Always multiply weight by the alloy&apos;s exact purity
+          coefficient—never use 24K spot directly on alloyed pieces. For deeper
+          multi-karat variant strategies (10K through 24K) and white/rose alloy
+          notes, read our{" "}
+          <Link href="/blog/karat-gold-pricing-shopify">
+            karat gold pricing guide
+          </Link>
+          .
         </p>
 
         <div
@@ -182,171 +266,290 @@ export default function JewelryPricingFormulaGuidePage() {
           <table className="docs-table">
             <thead>
               <tr>
-                <th>Karat Stamp</th>
+                <th>Alloy / Stamp</th>
                 <th>Millesimal Fineness</th>
-                <th>Pure Gold Proportion</th>
+                <th>Purity Factor</th>
                 <th>Standard Commercial Use</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>24K</strong></td>
-                <td>999</td>
-                <td>99.9% fine gold</td>
-                <td>Investment bars, high-purity sovereign coins</td>
+                <td>
+                  <strong>Bullion .9999 / 24K</strong>
+                </td>
+                <td>999.9 / 999</td>
+                <td>1.000 / 0.999</td>
+                <td>Investment bars, sovereign coins, high-purity bangles</td>
               </tr>
               <tr>
-                <td><strong>22K</strong></td>
+                <td>
+                  <strong>22K Gold</strong>
+                </td>
                 <td>916</td>
-                <td>91.6% fine gold</td>
-                <td>Traditional South Asian, Middle Eastern bridal jewelry</td>
+                <td>0.916</td>
+                <td>Traditional South Asian &amp; Middle Eastern bridal jewelry</td>
               </tr>
               <tr>
-                <td><strong>18K</strong></td>
+                <td>
+                  <strong>18K Gold</strong>
+                </td>
                 <td>750</td>
-                <td>75.0% fine gold</td>
-                <td>Luxury European fine jewelry, high-end bridal rings</td>
+                <td>0.750</td>
+                <td>Luxury fine jewelry, European designer &amp; bridal lines</td>
               </tr>
               <tr>
-                <td><strong>14K</strong></td>
-                <td>585</td>
-                <td>58.5% fine gold</td>
-                <td>United States commercial retail standard (~80% market share)</td>
+                <td>
+                  <strong>14K Gold</strong>
+                </td>
+                <td>585 (exact 14/24 = 0.5833)</td>
+                <td>0.585</td>
+                <td>Dominant North American fine jewelry durability standard</td>
               </tr>
               <tr>
-                <td><strong>10K</strong></td>
+                <td>
+                  <strong>10K Gold</strong>
+                </td>
                 <td>417</td>
-                <td>41.7% fine gold</td>
-                <td>Durable entry-level jewelry, school rings, high-wear pieces</td>
+                <td>0.417</td>
+                <td>US minimum legal gold karat; durable rings &amp; chains</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Sterling Silver (925)</strong>
+                </td>
+                <td>925</td>
+                <td>0.925</td>
+                <td>Fine silver chains, charms, bracelets, and hollowware</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2>2. Casting Wastage Allowance (Tunch &amp; Fire Loss)</h2>
+        <h2>Stage 3: Casting Wastage Allowance (Tunch &amp; Fire Loss)</h2>
         <p>
-          During the manufacturing lifecycle &mdash; melting, lost-wax investment casting, spruing,
-          filing, and high-luster buffing &mdash; fine gold particles become airborne dust or lodge into
-          polishing wheels and vacuum filters. While refineries recover portions of this scrap,
-          the process takes months and incurs refining fees.
+          Melting, lost-wax casting, sprue cutting, filing, and polishing
+          generate non-recoverable dust and sweeps. Workshops recover that loss
+          as a percentage of fine metal value:
         </p>
-        <p>
-          Jewelers account for this physical shrinkage through a <strong>wastage allowance</strong> (often
-          termed <em>tunch</em> or <em>fire loss</em> in international markets), usually calculated as a percentage
-          of the raw pure gold cost:
-        </p>
-
         <div className="formula-strip" style={{ margin: "16px 0 24px" }}>
           <code>
-            Wastage Cost ($) = <span className="f-hl">Raw Metal Cost &times; (Wastage% / 100)</span>
+            Wastage Cost ={" "}
+            <span className="f-hl">Raw Metal Cost &times; (Wastage% / 100)</span>
           </code>
         </div>
-
-        <p>
-          Standard casting wastage benchmarks:
-        </p>
-        <ul>
-          <li><strong>Plain Bands &amp; Machine-Stamped Chains:</strong> 1.5% to 2.5%</li>
-          <li><strong>Handmade Castings &amp; Prong Mountings:</strong> 3.0% to 5.0%</li>
-          <li><strong>Intricate Filigree &amp; Multi-Part Articulated Pave:</strong> 6.0% to 8.5%</li>
-        </ul>
-
-        <h2>3. Making Charges: Labor, Setting &amp; CAD Work</h2>
-        <p>
-          Making charges compensate for master bench jeweler labor, 3D wax printing, casting tree setup,
-          and gemological stone setting. In e-commerce catalogs, making charges are structured in one
-          of two ways:
-        </p>
         <ul>
           <li>
-            <strong>Per-Gram Charge ($/g):</strong> Ideal for chains, bangles, and solid metal bracelets where
-            crafting complexity scales with weight (e.g., $12/g of finished weight).
+            <strong>Machine-stamped bands &amp; chains:</strong> 1.5% &ndash; 2.5%
           </li>
           <li>
-            <strong>Flat Fixed Fee ($/piece):</strong> Ideal for engineered rings and lockets where labor
-            remains constant regardless of whether the piece is cast in lightweight 10K or dense 18K.
+            <strong>Standard castings &amp; prong rings:</strong> 3.0% &ndash; 5.0%
+          </li>
+          <li>
+            <strong>Articulated filigree &amp; micro-pave:</strong> 5.5% &ndash; 8.0%
           </li>
         </ul>
 
-        <h2>4. Retail Gross Margin &amp; Final Price Formula</h2>
+        <h2>Stage 4: Making Charges (Flat, Per-Gram, or % of Metal)</h2>
         <p>
-          Summing Raw Metal Cost, Wastage Allowance, and Making Charges yields your <strong>Base Cost of Goods
-          Sold (COGS)</strong>. Retailers then apply their gross profit margin to fund operational overhead,
-          customer acquisition, e-commerce hosting, and commercial profit:
+          Making charges cover bench labor, CAD wax printing, assembly, stone
+          setting, and rhodium plating. Pick the model matching your SKU type:
+        </p>
+        <ul>
+          <li>
+            <strong>Flat Fixed Fee ($/piece):</strong> Best for solitaire rings
+            and pendants where labor stays fixed across sizes or karats.
+          </li>
+          <li>
+            <strong>Per-Gram Charge ($/gram):</strong> Best for chains, bangles,
+            and curb links where polishing and assembly scale with mass.
+          </li>
+          <li>
+            <strong>Percentage of Metal Value (%):</strong> Best when you want
+            labor recovery to index upward automatically during commodity rallies.
+          </li>
+        </ul>
+        <p>
+          Compare side-by-side making-charge scenarios in our{" "}
+          <Link href="/blog/jewelry-making-charges-wastage-shopify">
+            making charges and wastage tutorial
+          </Link>
+          .
         </p>
 
-        <div className="formula-strip" style={{ margin: "16px 0 24px" }}>
-          <code>
-            Retail Price = <span className="f-hl">(Base COGS) &times; [ 1 + (Retail Markup% / 100) ]</span>
-          </code>
-        </div>
-
-        <h2>Worked Commercial Examples</h2>
+        <h2>Stage 5: Retail Markup, Tax Inclusion, and Clean Rounding</h2>
         <p>
-          To illustrate how this formula operates in commercial practice, consider gold trading at an
-          illustrative spot price of <strong>$2,650.00 per troy ounce</strong> ($85.20 per gram of fine gold):
+          Summing <code>Raw Metal + Wastage + Making</code> gives your{" "}
+          <strong>Base Production Cost (COGS)</strong>. Apply your commercial
+          markup (percentage of subtotal or flat dollar margin) to fund
+          marketing, payment processing, insurance, and profit.
+        </p>
+        <p>
+          If you sell in tax-inclusive jurisdictions (such as GST in India or
+          VAT in Europe), multiply the post-markup retail price by{" "}
+          <code>(1 + Tax% / 100)</code>. Finally, apply step rounding (nearest
+          $1, $5, $10, $25, $50, or $100) and optional <code>.99</code>{" "}
+          endings at the very end so prices display cleanly on product cards.
         </p>
 
-        <h3>Example 1: 14K Gold Solitaire Ring (4.2 grams)</h3>
+        <h2>Three Worked Commercial Calculations</h2>
+        <p>
+          Using an illustrative gold spot price of{" "}
+          <strong>$2,650.00 per troy ounce</strong> ($85.20/g of 24K gold), see
+          how the identical equation scales across three distinct products:
+        </p>
+
+        <h3>Example 1: 14K Gold Solitaire Ring (4.2 grams, Flat Making)</h3>
         <ul>
-          <li><strong>Pure Metal Content:</strong> 4.2g &times; 0.585 = 2.457g fine gold</li>
-          <li><strong>Raw Bullion Cost:</strong> 2.457g &times; $85.20 = $209.34</li>
-          <li><strong>Wastage Allowance (4%):</strong> $209.34 &times; 0.04 = $8.37</li>
-          <li><strong>Making Charges (Flat fee for casting &amp; setting):</strong> $65.00</li>
-          <li><strong>Total Manufacturing Subtotal:</strong> $209.34 + $8.37 + $65.00 = $282.71</li>
-          <li><strong>Retail Markup (50% gross margin):</strong> $282.71 &times; 1.50 = <strong>$424.07</strong></li>
+          <li>
+            <strong>Fine Gold Content:</strong> 4.2 g &times; 0.585 = 2.457 g
+          </li>
+          <li>
+            <strong>Raw Metal Cost:</strong> 2.457 g &times; $85.20 = $209.34
+          </li>
+          <li>
+            <strong>Wastage (4%):</strong> $209.34 &times; 0.04 = $8.37
+          </li>
+          <li>
+            <strong>Making Charge (Flat):</strong> $65.00
+          </li>
+          <li>
+            <strong>Production Subtotal:</strong> $209.34 + $8.37 + $65.00 =
+            $282.71
+          </li>
+          <li>
+            <strong>Retail Markup (50%):</strong> $282.71 &times; 1.50 ={" "}
+            <strong>$424.07</strong> (rounds to $424.99 with step 1 + .99)
+          </li>
         </ul>
 
-        <h3>Example 2: 18K Diamond Tennis Bracelet (18.5 grams)</h3>
+        <h3>Example 2: 18K Heavy Bracelet (18.5 grams, Percentage Making + Tax)</h3>
         <ul>
-          <li><strong>Pure Metal Content:</strong> 18.5g &times; 0.750 = 13.875g fine gold</li>
-          <li><strong>Raw Bullion Cost:</strong> 13.875g &times; $85.20 = $1,182.15</li>
-          <li><strong>Wastage Allowance (5% on micro-castings):</strong> $1,182.15 &times; 0.05 = $59.11</li>
-          <li><strong>Making Charges (Labor &amp; precision assembly):</strong> $220.00</li>
-          <li><strong>Manufacturing Base Subtotal:</strong> $1,182.15 + $59.11 + $220.00 = $1,461.26</li>
-          <li><strong>Wholesale / Direct Retail Markup (35%):</strong> $1,461.26 &times; 1.35 = <strong>$1,972.70</strong></li>
+          <li>
+            <strong>Fine Gold Content:</strong> 18.5 g &times; 0.750 = 13.875 g
+          </li>
+          <li>
+            <strong>Raw Metal Cost:</strong> 13.875 g &times; $85.20 = $1,182.15
+          </li>
+          <li>
+            <strong>Wastage (5%):</strong> $1,182.15 &times; 0.05 = $59.11
+          </li>
+          <li>
+            <strong>Making Charge (15% of metal):</strong> $1,182.15 &times;
+            0.15 = $177.32
+          </li>
+          <li>
+            <strong>Production Subtotal:</strong> $1,418.58
+          </li>
+          <li>
+            <strong>Retail Markup (35%):</strong> $1,418.58 &times; 1.35 =
+            $1,915.08
+          </li>
+          <li>
+            <strong>Tax-Inclusive Example (3% GST):</strong> $1,915.08 &times;
+            1.03 = <strong>$1,972.53</strong>
+          </li>
         </ul>
 
-        <h3>Example 3: 22K Traditional Heavy Chain (32.0 grams)</h3>
+        <h3>Example 3: 22K Traditional Chain (32.0 grams, Per-Gram Making)</h3>
         <ul>
-          <li><strong>Pure Metal Content:</strong> 32.0g &times; 0.916 = 29.312g fine gold</li>
-          <li><strong>Raw Bullion Cost:</strong> 29.312g &times; $85.20 = $2,497.38</li>
-          <li><strong>Wastage Allowance (2.5%):</strong> $2,497.38 &times; 0.025 = $62.43</li>
-          <li><strong>Making Charges ($10/gram labor):</strong> 32.0g &times; $10.00 = $320.00</li>
-          <li><strong>Production Base Subtotal:</strong> $2,497.38 + $62.43 + $320.00 = $2,879.81</li>
-          <li><strong>Competitive Retail Markup (18%):</strong> $2,879.81 &times; 1.18 = <strong>$3,398.18</strong></li>
+          <li>
+            <strong>Fine Gold Content:</strong> 32.0 g &times; 0.916 = 29.312 g
+          </li>
+          <li>
+            <strong>Raw Metal Cost:</strong> 29.312 g &times; $85.20 = $2,497.38
+          </li>
+          <li>
+            <strong>Wastage (2.5%):</strong> $2,497.38 &times; 0.025 = $62.43
+          </li>
+          <li>
+            <strong>Making Charge ($10/g):</strong> 32.0 g &times; $10.00 =
+            $320.00
+          </li>
+          <li>
+            <strong>Production Subtotal:</strong> $2,879.81
+          </li>
+          <li>
+            <strong>Competitive Retail Markup (18%):</strong> $2,879.81 &times;
+            1.18 = <strong>$3,398.18</strong>
+          </li>
+        </ul>
+
+        <figure style={{ margin: "28px 0" }}>
+          <div className="shot-img" style={{ maxWidth: "100%" }}>
+            <Image
+              src="/images/shot-formulas.png"
+              alt="MetalRate Sync formula editor implementing purity, wastage, making charges, markup, tax, rounding, and stop-loss"
+              width={1913}
+              height={911}
+              sizes="(max-width: 820px) 100vw, 712px"
+            />
+          </div>
+          <figcaption style={{ marginTop: "10px", fontSize: "13px", color: "var(--muted)" }}>
+            Every stage of the commercial equation maps directly into a
+            reusable formula inside MetalRate Sync.
+          </figcaption>
+        </figure>
+
+        <h2>Stage 6: Margin Guardrails (Stop-Loss &amp; Minimum Change Thresholds)</h2>
+        <p>
+          Even a mathematically sound formula needs runtime protection before
+          writing prices to Shopify. Two guardrails keep live catalogs stable
+          during volatile commodity weeks:
+        </p>
+        <ul>
+          <li>
+            <strong>Stop-loss per-gram rate floor:</strong> Define the lowest
+            spot price per gram at which a formula is allowed to reprice
+            variants. If spot dips below that floor, affected items stay at
+            their current Shopify prices and appear as stop-loss holds in
+            Preview &amp; History so you never sell below acquisition cost.
+          </li>
+          <li>
+            <strong>Minimum change threshold ($):</strong> Ignore micro-fluctuations
+            (such as a $0.15 price shift on a $950 bracelet) by skipping variant
+            writes whenever the absolute delta falls below your threshold.
+          </li>
         </ul>
 
         <h2>Frequently Asked Questions</h2>
         <h3>Why is gold priced by troy ounce instead of standard avoirdupois ounce?</h3>
         <p>
-          The international bullion trade strictly uses troy ounces (31.1035 grams) rather than avoirdupois
-          ounces (28.3495 grams). Pricing jewelry with standard ounces introduces an immediate 8.8% pricing
-          shortfall on pure metal costs.
+          The international bullion trade strictly uses troy ounces (31.1035
+          grams) rather than avoirdupois ounces (28.3495 grams). Pricing jewelry
+          with standard ounces introduces an immediate 8.8% to 9.7% pricing
+          error on pure metal costs.
         </p>
         <h3>How much wastage should a jeweler charge on custom casting?</h3>
         <p>
-          Typical casting and bench wastage ranges between 2.0% and 6.0%. Complex micro-pavé stone settings
-          or filigree work generate higher filing loss (5% to 8%), whereas machine-stamped plain bands
-          average 1.5% to 2.5%.
+          Typical casting and bench wastage ranges between 2.0% and 6.0%.
+          Complex micro-pave stone settings or filigree work generate higher
+          filing loss (5% to 8%), whereas machine-stamped plain bands average
+          1.5% to 2.5%.
         </p>
         <h3>Can I automate this exact formula in my Shopify store?</h3>
         <p>
-          Yes. MetalRate Sync allows merchants to define weight, karat purity, making charges, and
-          wastage percentages across product variants, automatically updating retail prices whenever
-          global spot rates change.
+          Yes. MetalRate Sync allows merchants to define weight, karat purity,
+          making charges, wastage, markup, tax, and rounding across product
+          variants, automatically updating retail prices when rates refresh.
         </p>
 
-        <h2>Automate Jewelry Formulas in Shopify with MetalRate Sync</h2>
+        <h2>Automate This Formula Across Your Shopify Catalog</h2>
         <p>
-          Executing this equation manually for hundreds of rings, earrings, and bracelets across varying
-          karats and gram weights is impossible in a volatile commodity market.
-        </p>
-        <p>
-          MetalRate Sync connects directly to your Shopify store via high-speed GraphQL APIs. Simply assign
-          your metal type, purity, gram weight, making charges, and margins to your products. Our engine
-          monitors real-time spot feeds and recalculates prices automatically &mdash; with a full preview
-          before anything goes live.
+          Once your math is verified above, avoid re-running spreadsheets every
+          week. Follow our guide to{" "}
+          <Link href="/blog/update-gold-prices-on-shopify-automatically">
+            updating gold prices on Shopify automatically
+          </Link>
+          , inspect weight-unit workflows in{" "}
+          <Link href="/blog/price-jewelry-by-weight-shopify">
+            pricing jewelry by weight
+          </Link>
+          , compare Shopify apps in our{" "}
+          <Link href="/vs/shopify-precious-metals-apps">
+            2026 app benchmark
+          </Link>
+          , or read the full <Link href="/docs">MetalRate Sync documentation</Link>
+          .
         </p>
 
         <BlogCta />
@@ -355,6 +558,7 @@ export default function JewelryPricingFormulaGuidePage() {
           <Link href="/guides">&larr; Back to all guides</Link>
         </p>
       </main>
+      <BlogFooter />
     </>
   );
 }
