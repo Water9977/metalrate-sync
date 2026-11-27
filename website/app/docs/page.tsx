@@ -58,7 +58,7 @@ const FAQS = [
   },
   {
     q: "Which metals and purities are supported?",
-    a: "Gold, silver, platinum and palladium. Purity ships with presets for 24K/fine (0.999), 22K (0.916), 18K (0.750), 14K (0.585), 10K (0.417), sterling 925 (0.925) and bullion .9999 (1.0) — and you can type any custom purity factor if yours isn't in the list.",
+    a: "Gold, silver, platinum and palladium. Formulas ship with 7 built-in purity presets: 24K (0.999), 22K (0.916), 18K (0.750), 14K (0.585), 10K (0.417), Sterling 925 (0.925), and Bullion .9999 (1.0).",
   },
   {
     q: "How often do prices update, and is it automatic?",
@@ -82,7 +82,7 @@ const FAQS = [
   },
   {
     q: "How big a catalog can it handle?",
-    a: "Starter tracks up to 800 products (variants); Pro is unlimited. Bulk import matches against your live Shopify catalog, and for large stores it automatically uses Shopify's Bulk Operations API so a catalog of thousands of products is read reliably rather than timing out.",
+    a: "Starter tracks up to 800 products (variants); Pro is unlimited. Bulk import matches against your live Shopify catalog, and for catalogs above 2,000 variants it automatically uses Shopify's Bulk Operations API so stores with thousands of products are read reliably rather than timing out.",
   },
   {
     q: "Do I need SKUs on my products?",
@@ -90,11 +90,11 @@ const FAQS = [
   },
   {
     q: "Can I show live metal prices on my storefront?",
-    a: "Yes. The Metal Price Ticker is part of the app and is included on both plans. Add it from your theme editor with no code, choose a scrolling strip or static cards, pick which metals to show, and set your own colors. See the Storefront ticker section above for the steps for newer and older themes.",
+    a: "Yes. The Metal Price Ticker is part of the app and is included on both plans. Add it from your theme editor with no code, choose a scrolling strip or static cards, pick which metals to show per troy ounce (/ ozt), and set your own colors. It works on older themes too, through the theme editor's App embeds panel.",
   },
   {
     q: "Does the app read my customers' data?",
-    a: "No. The app requests exactly one permission: writing product prices. It stores your pricing configuration and sync history — no customer names, addresses, orders or payment data, ever.",
+    a: "No. The app requests two permissions: writing product prices (write_products) and serving the storefront rate ticker via Shopify App Proxy (write_app_proxy). It stores your pricing configuration and sync history — no customer names, addresses, orders or payment data, ever.",
   },
   {
     q: "Can I price in Indian rupees?",
@@ -102,7 +102,7 @@ const FAQS = [
   },
   {
     q: "Does it round prices to clean numbers?",
-    a: "It can, but it's off by default. Most real bullion and by-weight sellers track the market exactly, so the default is exact pricing. If you want clean numbers you can round each formula to the nearest 5/10/25/50/100, add charm-price .99 endings, and set a minimum change threshold so tiny market moves don't nudge a price by a dollar or two.",
+    a: "It can, but it's off by default. Most real bullion and by-weight sellers track the market exactly, so the default is exact pricing. If you want clean numbers you can round each formula to the nearest 1/5/10/25/50/100, add charm-price .99 endings, and set a minimum change threshold so tiny market moves don't nudge a price by a dollar or two.",
   },
   {
     q: "How am I billed?",
@@ -127,32 +127,40 @@ const faqJsonLd = {
 const techArticleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "MetalRate Sync Documentation and Guide",
-  "description":
+  headline: "MetalRate Sync Documentation and Guide",
+  description:
     "Master formulas, weight units, CSV bulk import, and live spot rate sync for bullion and jewelry stores on Shopify.",
-  "image": "https://metalratesync.com/images/hero-feature.png",
-  "datePublished": "2026-10-24",
-  "dateModified": "2026-10-24",
-  "mainEntityOfPage": "https://metalratesync.com/docs",
-  "author": { "@type": "Organization", "name": "MetalRate Sync" },
-  "publisher": { "@type": "Organization", "name": "MetalRate Sync" },
+  image: "https://metalratesync.com/images/hero-feature.png",
+  datePublished: "2026-10-24",
+  dateModified: "2026-11-27",
+  mainEntityOfPage: "https://metalratesync.com/docs",
+  author: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+  },
 };
 
 const breadcrumbsJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "itemListElement": [
+  itemListElement: [
     {
       "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://metalratesync.com",
+      position: 1,
+      name: "Home",
+      item: "https://metalratesync.com",
     },
     {
       "@type": "ListItem",
-      "position": 2,
-      "name": "Documentation",
-      "item": "https://metalratesync.com/docs",
+      position: 2,
+      name: "Documentation",
+      item: "https://metalratesync.com/docs",
     },
   ],
 };
@@ -179,10 +187,12 @@ export default function Docs() {
             Ounce: MetalRate Sync
           </Link>
           <div className="nav-links">
-            <Link href="/#features">Features</Link>
-            <Link href="/#pricing">Pricing</Link>
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
             <Link href="/calculator">Calculator</Link>
-            <Link href="/#faq">FAQ</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/docs">Docs</Link>
           </div>
           <a
             className="nav-cta"
@@ -226,10 +236,11 @@ export default function Docs() {
               <p>The whole app is three steps:</p>
               <ol className="docs-steps">
                 <li>
-                  <strong>Create a formula.</strong> Pick a metal and purity,
-                  then decide how making charges, wastage, markup and tax stack
-                  on top of the raw metal value. A formula is just the math — it
-                  doesn&apos;t touch anything on its own.
+                  <strong>Create a formula.</strong> Pick a metal and one of the
+                  7 built-in purity presets, then decide how wastage, making
+                  charges, markup and tax stack on top of the raw metal value. A
+                  formula is just the math — it doesn&apos;t touch anything on
+                  its own.
                 </li>
                 <li>
                   <strong>Track a product.</strong> On a product variant, set
@@ -245,7 +256,9 @@ export default function Docs() {
               </ol>
               <div className="docs-callout">
                 Nothing touches your store until you click Apply. Every Apply is
-                recorded in History with the exact rate used.
+                recorded in History with the exact rate used. Want to test math
+                first? Try our{" "}
+                <Link href="/calculator">online jewelry &amp; bullion calculator</Link>.
               </div>
             </section>
 
@@ -278,7 +291,7 @@ export default function Docs() {
               <ul className="docs-list">
                 <li>
                   <strong>Round to nearest</strong> — snap the final price to a
-                  clean step (5, 10, 25, 50, 100). Leave on &ldquo;Exact&rdquo;
+                  clean step (1, 5, 10, 25, 50, 100). Leave on &ldquo;Exact&rdquo;
                   to track the market precisely, which is what most bullion and
                   coin sellers want.
                 </li>
@@ -294,8 +307,13 @@ export default function Docs() {
                 </li>
                 <li>
                   <strong>Stop-loss rate per gram</strong> — if the live rate
-                  drops below this, the app skips repricing entirely rather than
-                  following the market down.
+                  drops below this threshold, the app skips downward repricing
+                  and holds the product&apos;s current Shopify price. Learn more
+                  in{" "}
+                  <Link href="/features/bullion-repricing">
+                    bullion repricing &amp; stop-loss protection
+                  </Link>
+                  .
                 </li>
               </ul>
               <p className="docs-note">
@@ -306,9 +324,9 @@ export default function Docs() {
                 them.
               </p>
               <p>
-                <strong>Purity presets:</strong> 24K / fine (0.999), 22K
-                (0.916), 18K (0.750), 14K (0.585), 10K (0.417), sterling 925
-                (0.925), bullion .9999 (1.0) — or type any custom factor.
+                <strong>7 built-in purity presets:</strong> 24K (0.999), 22K
+                (0.916), 18K (0.750), 14K (0.585), 10K (0.417), Sterling 925
+                (0.925), and Bullion .9999 (1.0).
               </p>
             </section>
 
@@ -332,9 +350,9 @@ export default function Docs() {
               <p>Set this in Settings. Three options:</p>
               <ul className="docs-list">
                 <li>
-                  <strong>Live market rates</strong> — real gold, silver,
-                  platinum and palladium spot prices, included with the app. No
-                  key to bring, nothing to configure beyond your base currency.
+                  <strong>Live market rates</strong> — gold, silver, platinum
+                  and palladium spot prices, included with the app. No key to
+                  bring, nothing to configure beyond your base currency.
                 </li>
                 <li>
                   <strong>Manual entry</strong> — type your own per-gram board
@@ -354,7 +372,6 @@ export default function Docs() {
             <section id="preview-sync">
               <h2>Preview &amp; Sync</h2>
               <p>
-                This is the safety net that most rate-sync apps don&apos;t have.
                 Every sync starts as a <strong>dry run</strong>: a table of
                 every tracked variant showing its current price, the new price,
                 and the % change, against the exact rates shown at the top of
@@ -426,8 +443,13 @@ export default function Docs() {
             <section id="storefront-ticker">
               <h2>Storefront ticker</h2>
               <p>
-                Show live gold, silver, platinum and palladium prices on your
-                own store. It is included on both plans and needs no code.
+                Show live gold, silver, platinum and palladium prices per troy
+                ounce (<code>/ ozt</code>) on your own store. It is included on
+                both plans and needs no code. Read the full{" "}
+                <Link href="/features/storefront-ticker">
+                  storefront rate ticker overview
+                </Link>{" "}
+                for layout and theme details.
               </p>
               <p>
                 <strong>On newer themes (Online Store 2.0):</strong>
@@ -460,15 +482,16 @@ export default function Docs() {
               </ol>
               <p>
                 In the settings you can choose a scrolling strip or static
-                cards, set the scroll speed, show or hide each metal and the
-                change since the last update, and set the background, text,
-                accent, up and down colors and the spacing.
+                cards, set the scroll speed (10–90s), show or hide each metal and
+                the % change since the last update, and customize 5 theme colors
+                (background, text, accent, up, down) plus vertical padding.
               </p>
               <p className="docs-note">
-                The ticker reads the same live rates as your pricing. If rates
-                or your subscription are unavailable it stays hidden instead of
-                showing an empty box. View the live storefront page, not just
-                the editor preview, to see real prices.
+                The ticker reads the same rate feed as your pricing via Shopify
+                App Proxy. If rates or your subscription are unavailable it
+                stays hidden instead of showing an empty box. View the live
+                storefront page, not just the editor preview, to see real
+                prices.
               </p>
             </section>
 
@@ -486,7 +509,12 @@ export default function Docs() {
 
             <section id="plans">
               <h2>Plans &amp; limits</h2>
-              <div className="docs-table-wrap table-scroll" role="region" tabIndex={0} aria-label="Plans and limits comparison table">
+              <div
+                className="docs-table-wrap table-scroll"
+                role="region"
+                tabIndex={0}
+                aria-label="Plans and limits comparison table"
+              >
                 <table className="docs-table">
                   <thead>
                     <tr>
@@ -598,7 +626,10 @@ export default function Docs() {
                 Stuck on something, or want a formula set up for your exact
                 catalog? Email{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> — real
-                answers from the person who built the app.
+                answers from Water Developments, the team behind the app. You
+                can also explore our{" "}
+                <Link href="/guides">precious metals merchant guides</Link> or{" "}
+                <Link href="/vs">app comparisons</Link>.
               </p>
               <p>
                 <Link href="/" className="docs-back">
@@ -616,15 +647,22 @@ export default function Docs() {
             <Image src="/images/logo.png" alt="" width={22} height={22} />
             MetalRate Sync
           </span>
-          <Link href="/#features">Features</Link>
-          <Link href="/#pricing">Pricing</Link>
-          <Link href="/docs">Docs</Link>
-          <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
+          <div className="footer-links">
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
+            <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/docs">Docs</Link>
+            <Link href="/#pricing">Pricing</Link>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </div>
           <span className="footer-tag">
-            Built for people who sell metal by weight. Listed on the Shopify App
-            Store as <strong>Ounce: MetalRate Sync</strong>.
+            Built for people who sell metal by weight. ©{" "}
+            {new Date().getFullYear()} Water Developments · listed on the
+            Shopify App Store as <strong>Ounce: MetalRate Sync</strong>.
           </span>
         </div>
       </footer>

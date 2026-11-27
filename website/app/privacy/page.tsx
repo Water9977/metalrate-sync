@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+
+const CONTACT_EMAIL = "metalratesync@gmail.com";
 
 export const metadata: Metadata = {
   title: {
@@ -38,15 +41,15 @@ const breadcrumbsJsonLd = {
   itemListElement: [
     {
       "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://metalratesync.com",
+      position: 1,
+      name: "Home",
+      item: "https://metalratesync.com",
     },
     {
       "@type": "ListItem",
-      "position": 2,
-      "name": "Privacy Policy",
-      "item": "https://metalratesync.com/privacy",
+      position: 2,
+      name: "Privacy Policy",
+      item: "https://metalratesync.com/privacy",
     },
   ],
 };
@@ -58,15 +61,41 @@ export default function Privacy() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
+      <nav className="nav" aria-label="Main">
+        <div className="nav-inner">
+          <Link href="/" className="nav-logo">
+            <Image src="/images/logo.png" alt="" width={30} height={30} />
+            Ounce: MetalRate Sync
+          </Link>
+          <div className="nav-links">
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
+            <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/docs">Docs</Link>
+          </div>
+          <a
+            className="nav-cta"
+            href="https://apps.shopify.com/metalrate-sync"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install on Shopify
+          </a>
+        </div>
+      </nav>
+
       <main className="legal">
         <h1>Privacy Policy</h1>
-        <p className="legal-date">Last updated: July 19, 2026</p>
+        <p className="legal-date">Last updated: November 27, 2026</p>
 
         <p>
-          MetalRate Sync (&quot;the app&quot;, &quot;we&quot;) is a Shopify
-          application that reprices products based on live precious-metal rates.
-          This policy explains what data the app touches, what it stores, and
-          what happens to that data when you leave.
+          MetalRate Sync (&quot;the app&quot;, &quot;we&quot;), developed by
+          Water Developments, is a Shopify application that reprices products
+          based on live precious-metal rates. This policy explains what data the
+          app touches, what it stores, and what happens to that data when you
+          leave.
         </p>
 
         <h2>What we store</h2>
@@ -94,8 +123,10 @@ export default function Privacy() {
           <li>
             <strong>No customer data.</strong> The app does not request, read, or
             store your customers&apos; names, email addresses, physical
-            addresses, orders, or payment information. Its only Shopify
-            permission is writing product prices.
+            addresses, orders, or payment information. It requests only two
+            Shopify permissions: writing product prices (
+            <code>write_products</code>) and serving the storefront rate ticker
+            via Shopify App Proxy (<code>write_app_proxy</code>).
           </li>
           <li>
             <strong>No payment details.</strong> Billing is handled entirely by
@@ -154,8 +185,11 @@ export default function Privacy() {
 
         <h2>Cookies and analytics</h2>
         <p>
-          This website (metalratesync.com) does not set marketing cookies and
-          does not run third-party ad trackers.
+          This website (metalratesync.com) uses privacy-friendly, cookieless
+          Vercel Web Analytics (<code>@vercel/analytics</code>) to measure
+          aggregated page visits without storing personal profiles or setting
+          cross-site marketing cookies. We do not run third-party advertising
+          trackers.
         </p>
 
         <h2>Changes to this policy</h2>
@@ -168,13 +202,39 @@ export default function Privacy() {
         <h2>Contact</h2>
         <p>
           Questions or deletion requests:{" "}
-          <a href="mailto:metalratesync@gmail.com">metalratesync@gmail.com</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
 
         <p>
           <Link href="/">&larr; Back to home</Link>
         </p>
       </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <span className="footer-brand">
+            <Image src="/images/logo.png" alt="" width={22} height={22} />
+            MetalRate Sync
+          </span>
+          <div className="footer-links">
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
+            <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/docs">Docs</Link>
+            <Link href="/#pricing">Pricing</Link>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </div>
+          <span className="footer-tag">
+            Built for people who sell metal by weight. ©{" "}
+            {new Date().getFullYear()} Water Developments · listed on the
+            Shopify App Store as <strong>Ounce: MetalRate Sync</strong>.
+          </span>
+        </div>
+      </footer>
     </>
   );
 }

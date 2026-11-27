@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+
+const CONTACT_EMAIL = "metalratesync@gmail.com";
 
 export const metadata: Metadata = {
   title: {
@@ -38,15 +41,15 @@ const breadcrumbsJsonLd = {
   itemListElement: [
     {
       "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://metalratesync.com",
+      position: 1,
+      name: "Home",
+      item: "https://metalratesync.com",
     },
     {
       "@type": "ListItem",
-      "position": 2,
-      "name": "Terms of Service",
-      "item": "https://metalratesync.com/terms",
+      position: 2,
+      name: "Terms of Service",
+      item: "https://metalratesync.com/terms",
     },
   ],
 };
@@ -58,15 +61,40 @@ export default function Terms() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
+      <nav className="nav" aria-label="Main">
+        <div className="nav-inner">
+          <Link href="/" className="nav-logo">
+            <Image src="/images/logo.png" alt="" width={30} height={30} />
+            Ounce: MetalRate Sync
+          </Link>
+          <div className="nav-links">
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
+            <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/docs">Docs</Link>
+          </div>
+          <a
+            className="nav-cta"
+            href="https://apps.shopify.com/metalrate-sync"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install on Shopify
+          </a>
+        </div>
+      </nav>
+
       <main className="legal">
         <h1>Terms of Service</h1>
         <p className="legal-date">Last updated: July 19, 2026</p>
 
         <p>
           These terms govern your use of MetalRate Sync (&quot;the app&quot;), a
-          Shopify application that updates product prices based on
-          precious-metal market rates. By installing or using the app you agree
-          to these terms.
+          Shopify application developed by Water Developments that updates
+          product prices based on precious-metal market rates. By installing or
+          using the app you agree to these terms.
         </p>
 
         <h2>1. The service</h2>
@@ -148,13 +176,39 @@ export default function Terms() {
 
         <h2>Contact</h2>
         <p>
-          <a href="mailto:metalratesync@gmail.com">metalratesync@gmail.com</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
 
         <p>
           <Link href="/">&larr; Back to home</Link>
         </p>
       </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <span className="footer-brand">
+            <Image src="/images/logo.png" alt="" width={22} height={22} />
+            MetalRate Sync
+          </span>
+          <div className="footer-links">
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
+            <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/docs">Docs</Link>
+            <Link href="/#pricing">Pricing</Link>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </div>
+          <span className="footer-tag">
+            Built for people who sell metal by weight. ©{" "}
+            {new Date().getFullYear()} Water Developments · listed on the
+            Shopify App Store as <strong>Ounce: MetalRate Sync</strong>.
+          </span>
+        </div>
+      </footer>
     </>
   );
 }

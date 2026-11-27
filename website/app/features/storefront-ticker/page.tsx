@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { BlogCta, BlogNav } from "../../blog/blog-shell";
+
+const CONTACT_EMAIL = "metalratesync@gmail.com";
 
 export const metadata: Metadata = {
   title: {
     absolute: "Live Metal Rates Ticker for Shopify Themes | MetalRate",
   },
   description:
-    "Add a live gold, silver, and platinum spot price ticker to your Shopify theme. Compatible with Online Store 2.0 themes, Dawn, and custom liquid sections.",
+    "Add a live gold, silver, platinum, and palladium spot price ticker (/ ozt) to your Shopify storefront. Works on OS 2.0 sections and vintage App embeds.",
   alternates: { canonical: "/features/storefront-ticker" },
   openGraph: {
     type: "website",
     title: "Live Metal Rates Ticker for Shopify Themes | MetalRate",
     description:
-      "Add a live gold, silver, and platinum spot price ticker to your Shopify theme. Compatible with Online Store 2.0 themes, Dawn, and custom liquid sections.",
+      "Add a live gold, silver, platinum, and palladium spot price ticker (/ ozt) to your Shopify storefront. Works on OS 2.0 sections and vintage App embeds.",
     url: "https://metalratesync.com/features/storefront-ticker",
     images: [
       {
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Live Metal Rates Ticker for Shopify Themes | MetalRate",
     description:
-      "Add a live gold, silver, and platinum spot price ticker to your Shopify theme. Compatible with Online Store 2.0 themes, Dawn, and custom liquid sections.",
+      "Add a live gold, silver, platinum, and palladium spot price ticker (/ ozt) to your Shopify storefront. Works on OS 2.0 sections and vintage App embeds.",
     images: ["/images/hero-feature.png"],
   },
 };
@@ -36,15 +39,23 @@ export const metadata: Metadata = {
 const techArticleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  headline: "Live Metal Rates Storefront Ticker for Shopify Online Store 2.0",
+  headline: "Live Metal Rates Storefront Ticker for Shopify Themes",
   description:
-    "Enhance customer confidence and display real-time precious metal market rates directly on your Shopify storefront with customizable ticker banners.",
+    "Display live per-troy-ounce gold, silver, platinum, and palladium rates on your Shopify storefront using the lightweight Metal Rate Ticker theme app extension.",
   image: "https://metalratesync.com/images/hero-feature.png",
   datePublished: "2026-11-15",
-  dateModified: "2026-11-15",
+  dateModified: "2026-11-27",
   mainEntityOfPage: "https://metalratesync.com/features/storefront-ticker",
-  author: { "@type": "Organization", name: "MetalRate Sync" },
-  publisher: { "@type": "Organization", name: "MetalRate Sync" },
+  author: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+  },
 };
 
 const breadcrumbsJsonLd = {
@@ -72,37 +83,6 @@ const breadcrumbsJsonLd = {
   ],
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Does the storefront ticker slow down my Shopify store?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. The ticker script weighs less than 12KB, loads asynchronously via CDN after initial DOM paint, and carries zero layout shift (CLS), preserving your Core Web Vitals.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I customize the ticker colors to match my brand?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. The ticker widget provides extensive visual controls inside the Shopify Theme Editor, allowing you to configure font styling, background tints, border radiance, and accent highlights.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I display prices in currencies other than USD?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. MetalRate Sync supports multi-currency conversions including EUR, GBP, CAD, AUD, and INR, automatically synchronizing with your store's native currency settings.",
-      },
-    },
-  ],
-};
-
 export default function StorefrontTickerFeaturePage() {
   return (
     <>
@@ -114,158 +94,251 @@ export default function StorefrontTickerFeaturePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
       <BlogNav />
       <main className="legal">
         <h1>Live Precious Metal Spot Rates Ticker for Shopify Themes</h1>
-        <p className="legal-date">Theme Extension &bull; Storefront Conversion Feature &bull; 6 min read</p>
-
-        <p>
-          In precious metals e-commerce, customer trust is the primary driver of conversion. High-ticket
-          buyers purchasing bullion coins or fine gold jewelry scrutinize product pricing against
-          live market spot benchmarks.
+        <p className="legal-date">
+          By Water Developments &bull; Theme App Extension &bull; Updated Nov 27, 2026
         </p>
 
         <p>
-          Displaying an authentic, real-time spot rate ticker on your storefront signals price transparency,
-          legitimizes your product formulas, and creates a compelling market trading atmosphere that
-          encourages immediate checkout before rates fluctuate.
+          In precious metals e-commerce, transparent spot pricing builds buyer
+          trust before checkout. Customers comparing bullion coins, minted bars,
+          or weight-priced gold jewelry often look up current spot benchmarks
+          in another tab before placing an order.
         </p>
 
         <p>
-          MetalRate Sync includes a native Shopify Theme App Extension allowing you to embed a sleek,
-          performant spot rate banner anywhere on your Online Store 2.0 theme.
+          MetalRate Sync includes the native <strong>Metal Rate Ticker</strong>{" "}
+          Shopify Theme App Extension on both Starter ($30/mo) and Pro ($50/mo)
+          plans. It displays live <strong>per troy ounce (<code>/ ozt</code>)</strong>{" "}
+          spot rates for Gold, Silver, Platinum, and Palladium directly in your
+          store&rsquo;s base currency without editing Liquid files or buying a
+          separate widget plugin.
         </p>
 
-        <h2>Why Display a Live Spot Ticker on Your Storefront?</h2>
+        <h2>Why Show a Live Spot Ticker on Your Storefront?</h2>
         <p>
-          Fine jewelry shoppers and bullion investors behave differently from traditional apparel buyers:
+          Bullion investors and fine-jewelry shoppers evaluate price changes
+          differently from apparel buyers:
         </p>
         <ul>
           <li>
-            <strong>Transparent Fair-Market Verification:</strong> Shoppers understand that your prices
-            reflect genuine commodity market value rather than arbitrary retail markups.
+            <strong>Transparent Market Context:</strong> Showing current spot
+            prices alongside dynamic product listings helps buyers see why your
+            prices track global bullion markets.
           </li>
           <li>
-            <strong>Urgency &amp; Conversion Velocity:</strong> Visible intraday spot fluctuations create
-            natural commercial urgency, prompting customers to complete orders during price dips.
+            <strong>Single Source of Truth:</strong> The ticker pulls from the
+            same MetalRate Sync rate feed and base currency configured in your
+            app settings, keeping storefront reference numbers aligned with your
+            repricing engine.
           </li>
           <li>
-            <strong>Professional Brand Authority:</strong> Giving your store the aesthetic credibility of
-            major exchanges and established bullion houses establishes instant consumer confidence.
+            <strong>Zero Theme Code Edits:</strong> Installing or removing the
+            extension leaves no leftover Liquid snippets in your theme files.
           </li>
         </ul>
 
-        <h2>Core Features of the MetalRate Sync Ticker Widget</h2>
+        <h2>How the Metal Rate Ticker Works</h2>
 
-        <h3>1. Instant Real-Time Institutional Spot Feeds</h3>
+        <h3>1. Per-Troy-Ounce Spot Rates via Shopify App Proxy</h3>
         <p>
-          The ticker displays live benchmark spot rates for Gold, Silver, Platinum, and Palladium directly
-          from institutional LBMA and COMEX market feeds, refreshing on high-speed global CDNs.
+          The storefront ticker fetches your store&rsquo;s rates securely
+          through Shopify App Proxy (<code>/apps/ticker/rates</code>, powered by
+          the <code>write_app_proxy</code> scope) with a 300-second HTTP cache
+          header. Each active metal renders in your store&rsquo;s base currency
+          per troy ounce (<code>/ ozt</code>), with an optional percentage
+          change badge whenever prior MetalPriceAPI refresh history is cached.
+          If your subscription lapses or rates are temporarily unavailable, the
+          ticker hides cleanly (<code>display: none</code>) so shoppers never
+          see a broken empty bar.
         </p>
 
-        <h3>2. Fully Customizable Theme Integration (OS 2.0 &amp; Dawn)</h3>
+        <figure className="inline-shot">
+          <Image
+            src="/images/shot-dashboard.png"
+            alt="MetalRate Sync dashboard showing the four metal spot rates that feed the storefront ticker"
+            width={1918}
+            height={903}
+            sizes="(max-width: 820px) 100vw, 720px"
+            priority
+          />
+          <figcaption>
+            Storefront ticker rates match the same four-metal feed and base
+            currency shown on your app Dashboard.
+          </figcaption>
+        </figure>
+
+        <h3>2. Works on Both Online Store 2.0 and Vintage Themes</h3>
         <p>
-          Built natively using Shopify&rsquo;s Theme App Extension architecture, the ticker embeds cleanly
-          into any Online Store 2.0 theme (including Dawn, Prestige, Impulse, and custom headless builds)
-          without modifying theme code or leaving orphaned liquid tags when uninstalled.
+          Many Shopify bullion stores still run proven vintage themes alongside
+          newer Dawn-based storefronts. MetalRate Sync ships two blocks inside
+          the same Theme App Extension so both architectures work out of the
+          box:
+        </p>
+        <ul>
+          <li>
+            <strong>Online Store 2.0 Section Block:</strong> In{" "}
+            <strong>Online Store &rarr; Themes &rarr; Customize</strong>, click{" "}
+            <strong>Add section &rarr; Apps &rarr; Metal Price Ticker</strong>{" "}
+            and place it anywhere in your template.
+          </li>
+          <li>
+            <strong>Vintage Theme App Embed Block:</strong> On older themes
+            without App sections, enable <strong>Metal Price Ticker</strong> in
+            the left-hand <strong>App embeds</strong> panel. The script
+            automatically positions the full-width bar cleanly at the top of the
+            page above your theme header.
+          </li>
+        </ul>
+
+        <h3>3. Scrolling Marquee or Static Card Strip</h3>
+        <p>
+          Inside the Shopify Theme Editor, choose between a continuous
+          full-bleed <strong>scrolling marquee</strong> (with configurable loop
+          duration from <strong>10 to 90 seconds</strong>, pause-on-hover/focus,
+          and automatic <code>prefers-reduced-motion</code> support) or a{" "}
+          <strong>static card strip</strong> that shows all enabled metals in
+          one centered row.
         </p>
 
-        <h3>3. Lightweight &amp; Zero Impact on Page Speed (Zero CLS)</h3>
+        <h3>4. Lightweight Footprint (~11.7KB) &amp; Theme Color Controls</h3>
         <p>
-          Performance is paramount for search ranking and conversion. The ticker widget is ultra-lightweight
-          (under 12KB), loads asynchronously, and reserves exact container dimensions to guarantee
-          <strong>zero Cumulative Layout Shift (CLS = 0)</strong> and preserve perfect Lighthouse scores.
-        </p>
-
-        <h3>4. Mobile-Responsive Header or Announcement Bar Mode</h3>
-        <p>
-          Display the ticker as a compact announcement bar, a floating pill badge, a dedicated homepage
-          section, or a subtle widget in your site footer. Mobile viewports feature touch-friendly smooth
-          scrolling ticker strips.
-        </p>
-
-        <h2>Supported Display Formats &amp; Units</h2>
-        <p>
-          Customize display units to match your target regional market and customer expectations:
+          The combined storefront assets (<code>ticker.js</code> and{" "}
+          <code>ticker.css</code>) weigh roughly <strong>11.7KB</strong> total
+          with zero external JavaScript dependencies. Customize the look to
+          match your brand using built-in Theme Editor settings without writing
+          CSS:
         </p>
 
         <div
           className="docs-table-wrap table-scroll"
           role="region"
           tabIndex={0}
-          aria-label="Supported display formats and units for storefront ticker"
+          aria-label="Metal Rate Ticker Theme Editor settings and specifications"
         >
           <table className="docs-table">
             <thead>
               <tr>
-                <th>Unit / Purity</th>
-                <th>Target Market</th>
-                <th>Standard Display Format</th>
-                <th>Supported Metals</th>
+                <th>Setting / Specification</th>
+                <th>Supported Options</th>
+                <th>Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Troy Ounces ($/ozt)</strong></td>
-                <td>US / UK Bullion Dealers</td>
-                <td>Gold: $2,654.20/oz &bull; Silver: $31.40/oz</td>
-                <td>Gold, Silver, Platinum, Palladium</td>
+                <td><strong>Metals &amp; Unit</strong></td>
+                <td>Gold, Silver, Platinum, Palladium (<code>/ ozt</code>)</td>
+                <td>Toggle each metal on/off individually; shown in store base currency</td>
               </tr>
               <tr>
-                <td><strong>Grams ($/g)</strong></td>
-                <td>European / US Fine Jewelry</td>
-                <td>Gold 24K: $85.34/g &bull; 18K: $64.01/g &bull; 14K: $49.92/g</td>
-                <td>Gold, Silver, Platinum</td>
+                <td><strong>Layout Modes</strong></td>
+                <td>Scrolling marquee or Static cards</td>
+                <td>Scrolling speed adjustable from 10s to 90s</td>
               </tr>
               <tr>
-                <td><strong>Tolas ($/tola)</strong></td>
-                <td>South Asian Bridal &amp; Bullion</td>
-                <td>Gold 22K (916): $912.40/tola</td>
-                <td>Gold, Silver</td>
+                <td><strong>5 Color Pickers</strong></td>
+                <td>Background, Text, Accent, Up, Down</td>
+                <td>Matches dark bullion themes or light fine-jewelry themes</td>
               </tr>
               <tr>
-                <td><strong>10 Gram Baskets</strong></td>
-                <td>Middle Eastern &amp; Asian Exchanges</td>
-                <td>Gold 24K: $853.40 / 10g</td>
-                <td>Gold, Silver</td>
+                <td><strong>Spacing &amp; Delta</strong></td>
+                <td>Vertical padding &amp; % change toggle</td>
+                <td>Change % shown when prior cached rate history exists</td>
+              </tr>
+              <tr>
+                <td><strong>Asset Size</strong></td>
+                <td>~11.7KB combined JS + CSS</td>
+                <td>Served via Shopify theme extension CDN; hides on error</td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <figure className="inline-shot">
+          <Image
+            src="/images/shot-settings.png"
+            alt="MetalRate Sync settings screen where rate provider and store currency are configured for both pricing and the storefront ticker"
+            width={1912}
+            height={891}
+            sizes="(max-width: 820px) 100vw, 720px"
+          />
+          <figcaption>
+            Configure your rate source and base currency once in Settings to
+            power both product repricing and the storefront rate ticker.
+          </figcaption>
+        </figure>
+
         <h2>Frequently Asked Questions</h2>
         <h3>Does the storefront ticker slow down my Shopify store?</h3>
         <p>
-          No. The ticker script weighs less than 12KB, loads asynchronously via CDN after initial DOM
-          paint, and carries zero layout shift (CLS), preserving your Core Web Vitals.
+          The combined ticker JavaScript and CSS assets are approximately 11.7KB
+          with no third-party framework dependencies, and rate data is fetched
+          from Shopify App Proxy with a 300-second cache header.
         </p>
-        <h3>Can I customize the ticker colors to match my brand?</h3>
+        <h3>Can I customize the ticker colors and layout to match my brand?</h3>
         <p>
-          Yes. The ticker widget provides extensive visual controls inside the Shopify Theme Editor,
-          allowing you to configure font styling, background tints, border radiance, and accent highlights.
+          Yes. Inside the Shopify Theme Editor you can switch between scrolling
+          and static card modes, set scroll speed (10&ndash;90s), adjust
+          padding, toggle individual metals and % change, and configure five
+          color pickers (background, text, accent, up, and down).
         </p>
-        <h3>Can I display prices in currencies other than USD?</h3>
+        <h3>Which units and currencies does the ticker display?</h3>
         <p>
-          Yes. MetalRate Sync supports multi-currency conversions including EUR, GBP, CAD, AUD, and INR,
-          automatically synchronizing with your store&rsquo;s native currency settings.
+          The ticker displays spot prices per troy ounce (<code>/ ozt</code>) in
+          the base currency configured in your MetalRate Sync settings &mdash;
+          such as USD, EUR, GBP, CAD, AUD, or INR.
         </p>
 
-        <h2>Add a Live Rate Ticker to Your Store Today</h2>
+        <h2>Next Steps</h2>
         <p>
-          Install MetalRate Sync from the Shopify App Store and enable the live spot ticker in your
-          Theme Editor in under two minutes &mdash; no custom code required.
+          Follow the step-by-step installation checklist in our{" "}
+          <Link href="/docs#storefront-ticker">Storefront Ticker docs</Link>,
+          pair the ticker with{" "}
+          <Link href="/features/bullion-repricing">
+            automated bullion repricing
+          </Link>
+          , or compare theme widget support across apps in our{" "}
+          <Link href="/vs/shopify-precious-metals-apps">
+            2026 Shopify precious metals apps benchmark
+          </Link>
+          .
         </p>
 
         <BlogCta />
 
         <p style={{ marginTop: "32px" }}>
-          <Link href="/">&larr; Back to home</Link>
+          <Link href="/features">&larr; All features</Link> &middot;{" "}
+          <Link href="/">Back to home</Link>
         </p>
       </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <span className="footer-brand">
+            <Image src="/images/logo.png" alt="" width={22} height={22} />
+            MetalRate Sync
+          </span>
+          <div className="footer-links">
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
+            <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/docs">Docs</Link>
+            <Link href="/#pricing">Pricing</Link>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </div>
+          <span className="footer-tag">
+            Built for people who sell metal by weight. ©{" "}
+            {new Date().getFullYear()} Water Developments · listed on the
+            Shopify App Store as <strong>Ounce: MetalRate Sync</strong>.
+          </span>
+        </div>
+      </footer>
     </>
   );
 }

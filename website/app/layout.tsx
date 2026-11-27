@@ -35,16 +35,6 @@ export const metadata: Metadata = {
   },
   description:
     "Automatically update Shopify prices from live gold, silver, platinum and palladium spot rates. Built for bullion and jewelry stores. Free 14-day trial.",
-  keywords: [
-    "shopify gold price app",
-    "live metal rates shopify",
-    "bullion price sync",
-    "jewelry price automation",
-    "gold rate updater shopify",
-    "precious metals pricing app",
-    "price jewelry by weight shopify",
-    "shopify bullion spot price",
-  ],
   alternates: { canonical: "/" },
   verification: {
     google: "jW4hyACZItFlrrPT1huGCPlSskup8UPDxAzy19x8OtE",
@@ -81,23 +71,6 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "MetalRate Sync",
-  alternateName: "Ounce: MetalRate Sync",
-  operatingSystem: "Web",
-  applicationCategory: "BusinessApplication",
-  description:
-    "Shopify app that automatically reprices products from live gold, silver, platinum and palladium rates, with preview-before-commit and a per-variant audit trail.",
-  url: SITE_URL,
-  installUrl: "https://apps.shopify.com/metalrate-sync",
-  offers: [
-    { "@type": "Offer", name: "Starter", price: "30", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Pro", price: "50", priceCurrency: "USD" },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -107,10 +80,6 @@ export default function RootLayout({
       className={`${inter.variable} ${instrumentSerif.variable} ${plexMono.variable}`}
     >
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         {children}
         <SmoothAnchorNav />
         <Analytics />

@@ -21,8 +21,8 @@ const FEATURES = [
     body: (
       <>
         <code>weight × purity × live rate</code>, plus your making charges,
-        wastage, markup and tax. Karat presets from 24K to sterling. One
-        formula per product line, reused everywhere.
+        wastage, markup and tax. Seven built-in purity presets from 24K and
+        bullion .9999 to sterling 925 and 10K.
       </>
     ),
   },
@@ -54,9 +54,8 @@ const FEATURES = [
     body: (
       <>
         Download your catalog as a CSV, set weights and formulas in Excel,
-        upload once. Products are matched automatically, so you never have to
-        create SKUs. Rows the app can’t match are reported, not silently
-        dropped. Built for thousand-product catalogs.
+        upload once. Products match by Shopify variant ID first (or SKU as a
+        fallback), so you never have to create SKUs. Built for large catalogs.
       </>
     ),
   },
@@ -66,8 +65,8 @@ const FEATURES = [
     body: (
       <>
         Prices reprice on a fixed schedule with no one at the keyboard. A
-        stop-loss floor per formula holds prices if the market falls through
-        your cost.
+        stop-loss rate per gram on any formula skips downward repricing and
+        holds current prices if the market drops below your floor.
       </>
     ),
   },
@@ -87,6 +86,8 @@ const FEATURES = [
 const SHOTS = [
   {
     src: "/images/shot-dashboard.png",
+    width: 1918,
+    height: 903,
     kicker: "Dashboard",
     title: "The market, at a glance",
     body: "Live rates for all four metals, your last sync's outcome, and what's tracked — the first screen you see, with nothing buried.",
@@ -94,6 +95,8 @@ const SHOTS = [
   },
   {
     src: "/images/shot-formulas.png",
+    width: 1913,
+    height: 911,
     kicker: "Formulas",
     title: "Your pricing recipe, spelled out",
     body: "Metal, purity, making charge, wastage, markup, tax, rounding, stop-loss. Every number visible, nothing hidden in an algorithm.",
@@ -101,13 +104,17 @@ const SHOTS = [
   },
   {
     src: "/images/shot-import.png",
+    width: 1912,
+    height: 910,
     kicker: "Bulk import",
     title: "A whole catalog in one upload",
-    body: "Export, edit in your spreadsheet, re-upload. Products match automatically, no SKUs required, with a report of anything that didn't match instead of silence.",
+    body: "Export, edit in your spreadsheet, re-upload. Products match by Shopify variant ID (or SKU fallback), with a report of anything that didn't match instead of silence.",
     alt: "Bulk import screen with CSV download and upload steps",
   },
   {
     src: "/images/shot-history.png",
+    width: 1918,
+    height: 910,
     kicker: "History",
     title: "Every run, on the record",
     body: "Updated, skipped, failed — per variant, per run, with the rate snapshot each price came from.",
@@ -115,6 +122,8 @@ const SHOTS = [
   },
   {
     src: "/images/shot-settings.png",
+    width: 1912,
+    height: 891,
     kicker: "Settings",
     title: "Set it once, then forget it",
     body: "Pick a rate source, a currency, and whether to sync automatically. That's the whole settings page — on purpose.",
@@ -151,11 +160,11 @@ const FAQS = [
   },
   {
     q: "How big a catalog can it handle?",
-    a: "Starter tracks up to 800 products (variants), Pro is unlimited. Bulk import automatically switches to Shopify's Bulk Operations API for large catalogs, so a store with thousands of products is read reliably instead of timing out.",
+    a: "Starter tracks up to 800 products (variants), Pro is unlimited. Bulk import automatically switches to Shopify's Bulk Operations API for catalogs above 2,000 variants, so a store with thousands of products is read reliably instead of timing out.",
   },
   {
     q: "Do I need SKUs on my products?",
-    a: "No. Bulk import matches your products by their Shopify ID, which every product already has, so a store with no SKUs at all can export its catalog, fill in weights and formulas, and re-upload. SKUs are optional.",
+    a: "No. Bulk import matches your products by their Shopify variant ID first (which every exported row already has) and uses SKU only as a fallback, so a store with no SKUs at all can export its catalog, fill in weights and formulas, and re-upload.",
   },
   {
     q: "Can I show live gold and silver prices on my storefront?",
@@ -167,7 +176,7 @@ const FAQS = [
   },
   {
     q: "Does the app read my customers' data?",
-    a: "No. The app requests one permission: writing product prices. It stores your pricing configuration and sync history — no customer names, addresses, orders, or payment data, ever.",
+    a: "No. The app requests two permissions: writing product prices (write_products) and serving the storefront rate ticker via Shopify App Proxy (write_app_proxy). It stores your pricing configuration and sync history — no customer names, addresses, orders, or payment data, ever.",
   },
 ];
 
@@ -207,9 +216,11 @@ function Ticker({ ticks, isLive, fetchedAt }: TickerProps) {
           : "USD / troy oz · sample rates — live inside the app"}
       </p>
       <p className="ticker-app-note">
-        You can also have this ticker installed on your own store with{" "}
+        You can also add this ticker to your own store with{" "}
+        <Link href="/features/storefront-ticker">our storefront rate ticker</Link>{" "}
+        or{" "}
         <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
-          our app
+          install the app
         </a>
         .
       </p>
@@ -223,12 +234,34 @@ interface TickerProps {
   fetchedAt: Date | null;
 }
 
-// Real oEmbed metadata (title, thumbnail, provider) fetched directly from
-// YouTube/Loom for the three videos below — nothing here is invented, so if
-// a video is ever swapped out this schema will silently go stale until
-// someone re-fetches it. Deliberately no uploadDate: Google's oEmbed
-// responses don't include it and we don't have a paid Data API key to look
-// it up for real, so we omit the field rather than fabricate a date.
+const softwareAppJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "MetalRate Sync",
+  alternateName: "Ounce: MetalRate Sync",
+  operatingSystem: "Shopify / Web",
+  applicationCategory: "BusinessApplication",
+  description:
+    "Shopify gold price sync and precious metals pricing app that automatically reprices bullion and jewelry products from live gold, silver, platinum, and palladium rates with preview-before-commit and a per-variant audit trail.",
+  url: "https://metalratesync.com",
+  installUrl: APP_STORE_URL,
+  image: "https://metalratesync.com/images/hero-feature.png",
+  author: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Water Developments",
+    url: "https://metalratesync.com",
+  },
+  offers: [
+    { "@type": "Offer", name: "Starter", price: "30", priceCurrency: "USD" },
+    { "@type": "Offer", name: "Pro", price: "50", priceCurrency: "USD" },
+  ],
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -239,6 +272,8 @@ const faqJsonLd = {
   })),
 };
 
+// Video metadata (title, thumbnail, embed URL, duration) verified from the
+// live YouTube and Loom walkthroughs published with the app launch on 2026-10-24.
 const videoJsonLd = [
   {
     "@context": "https://schema.org",
@@ -249,7 +284,11 @@ const videoJsonLd = [
     thumbnailUrl: "https://i.ytimg.com/vi/IgCd8v6jm5k/hqdefault.jpg",
     embedUrl: `https://www.youtube-nocookie.com/embed/${WALKTHROUGH_YOUTUBE_ID}`,
     uploadDate: "2026-10-24T00:00:00Z",
-    publisher: { "@type": "Organization", name: "MetalRate Sync" },
+    publisher: {
+      "@type": "Organization",
+      name: "Water Developments",
+      url: "https://metalratesync.com",
+    },
   },
   {
     "@context": "https://schema.org",
@@ -261,7 +300,11 @@ const videoJsonLd = [
     embedUrl: "https://www.loom.com/embed/bcb859e66b9e4b7aa8ed44bf4591608b",
     uploadDate: "2026-10-24T00:00:00Z",
     duration: "PT2M6S",
-    publisher: { "@type": "Organization", name: "MetalRate Sync" },
+    publisher: {
+      "@type": "Organization",
+      name: "Water Developments",
+      url: "https://metalratesync.com",
+    },
   },
   {
     "@context": "https://schema.org",
@@ -273,7 +316,11 @@ const videoJsonLd = [
     embedUrl: "https://www.loom.com/embed/d41444a3f9734e62b91e0a6bc041f80a",
     uploadDate: "2026-10-24T00:00:00Z",
     duration: "PT1M25S",
-    publisher: { "@type": "Organization", name: "MetalRate Sync" },
+    publisher: {
+      "@type": "Organization",
+      name: "Water Developments",
+      url: "https://metalratesync.com",
+    },
   },
 ];
 
@@ -285,6 +332,10 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -303,12 +354,13 @@ export default async function Home() {
             Ounce: MetalRate Sync
           </Link>
           <div className="nav-links">
-            <a href="#features">Features</a>
-            <a href="#screens">Inside the app</a>
-            <a href="#demo">Watch it work</a>
-            <a href="#pricing">Pricing</a>
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
             <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/docs">Docs</Link>
+            <a href="#pricing">Pricing</a>
           </div>
           <a
             className="nav-cta"
@@ -336,14 +388,15 @@ export default async function Home() {
             </div>
             <div className="hero-copy">
               <p className="eyebrow">
-                Shopify gold &amp; silver price sync · bullion &amp; by-weight
-                jewelry
+                Shopify gold price sync · precious metals pricing for bullion
+                &amp; jewelry
               </p>
               <h1>
                 Spot moves. Your store <em>follows.</em>
               </h1>
               <p className="hero-sub">
-                MetalRate Sync reprices your whole Shopify catalog from live
+                MetalRate Sync automates Shopify gold price sync and precious
+                metals pricing for bullion and by-weight jewelry from live
                 gold, silver, platinum and palladium rates —{" "}
                 <strong>and shows you every change before it happens.</strong>
               </p>
@@ -356,16 +409,20 @@ export default async function Home() {
                 >
                   Install on the Shopify App Store
                 </a>
-                <a className="btn-ghost" href="#features">
-                  See how it works
-                </a>
+                <Link className="btn-ghost" href="/features">
+                  Explore features
+                </Link>
+                <Link className="btn-ghost" href="/calculator">
+                  Try pricing calculator
+                </Link>
               </div>
               <p className="hero-note">
                 14-day free trial · no rate-feed subscription needed
               </p>
               <p className="hero-note hero-note-store">
                 Live on the Shopify App Store as{" "}
-                <strong>Ounce: MetalRate Sync</strong>
+                <strong>Ounce: MetalRate Sync</strong> · built by Water
+                Developments
               </p>
             </div>
           </div>
@@ -376,12 +433,20 @@ export default async function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="trust-heading">
-                Repricing you can <em>defend</em>
+                Precious metals pricing you can <em>defend</em>
               </h2>
               <p>
                 When the metal market moves, your margins move with it — unless
                 your prices do. Most rate-sync apps change prices silently and
-                hope. This one is built on the opposite premise.
+                hope. This one is built on the opposite premise. Compare{" "}
+                <Link href="/vs/best-shopify-gold-rate-apps" style={{ color: "var(--gold)", borderBottom: "1px solid var(--gold-deep)" }}>
+                  Shopify gold rate sync apps
+                </Link>{" "}
+                or read our{" "}
+                <Link href="/guides/sell-gold-silver-bullion-shopify" style={{ color: "var(--gold)", borderBottom: "1px solid var(--gold-deep)" }}>
+                  bullion dealer playbook
+                </Link>
+                .
               </p>
             </div>
             <div className="pillars">
@@ -426,6 +491,17 @@ export default async function Home() {
                 <br />
                 Nothing it doesn&apos;t.
               </h2>
+              <p>
+                Built for{" "}
+                <Link href="/features/bullion-repricing" style={{ color: "var(--gold)", borderBottom: "1px solid var(--gold-deep)" }}>
+                  automated bullion repricing and stop-loss protection
+                </Link>{" "}
+                as well as{" "}
+                <Link href="/guides/jewelry-pricing-formula" style={{ color: "var(--gold)", borderBottom: "1px solid var(--gold-deep)" }}>
+                  by-weight jewelry pricing formulas
+                </Link>
+                .
+              </p>
             </div>
             <div className="features-grid">
               {FEATURES.map((f) => (
@@ -442,8 +518,8 @@ export default async function Home() {
               <span className="f-dim">price =</span> weight{" "}
               <span className="f-hl">×</span> purity{" "}
               <span className="f-hl">×</span> live&nbsp;rate{" "}
-              <span className="f-hl">+</span> making{" "}
               <span className="f-hl">+</span> wastage{" "}
+              <span className="f-hl">+</span> making{" "}
               <span className="f-hl">+</span> markup{" "}
               <span className="f-hl">+</span> tax{" "}
               <span className="f-dim">→ rounded your way</span>
@@ -462,8 +538,12 @@ export default async function Home() {
                 Show live metal prices on <em>your storefront</em>
               </h2>
               <p>
-                The same ticker you see at the top of this page, on your own
-                store. Add it from the theme editor, no code, on both plans.
+                The{" "}
+                <Link href="/features/storefront-ticker" style={{ color: "var(--gold)", borderBottom: "1px solid var(--gold-deep)" }}>
+                  Metal Rate Ticker theme extension
+                </Link>{" "}
+                adds a live per-troy-ounce rate strip directly to your store. Add
+                it from the theme editor, no code, on both plans.
               </p>
             </div>
             <div className="pillars">
@@ -471,27 +551,27 @@ export default async function Home() {
                 <span className="pillar-flag">Your style</span>
                 <h3>Scrolling strip or static cards</h3>
                 <p>
-                  Pick which of the four metals to show, whether to display the
-                  change since the last update, and set your own colors to match
-                  your theme.
+                  Pick which of the four metals to show per troy ounce, whether
+                  to display the % change since the last refresh, and set your
+                  own five theme colors.
                 </p>
               </div>
               <div className="pillar">
                 <span className="pillar-flag">Any theme</span>
                 <h3>Works on older themes too</h3>
                 <p>
-                  On newer themes, add it as a section. On older themes, turn
-                  it on from the theme editor&apos;s App embeds panel. Either
-                  way you never touch your theme code.
+                  On Online Store 2.0 themes, add it as a section. On vintage
+                  themes, turn it on from the theme editor&apos;s App embeds
+                  panel. Either way you never touch your theme code.
                 </p>
               </div>
               <div className="pillar">
                 <span className="pillar-flag">One source</span>
                 <h3>Same rate feed as your pricing</h3>
                 <p>
-                  The ticker reads the same live rate feed your formulas use, so
-                  there is one source of truth. It fails quietly and stays
-                  hidden if rates are ever unavailable.
+                  The ticker reads the same cached rate feed your formulas use
+                  via Shopify App Proxy. It fails quietly and stays hidden if
+                  rates are ever unavailable.
                 </p>
               </div>
             </div>
@@ -520,8 +600,8 @@ export default async function Home() {
                     <Image
                       src={s.src}
                       alt={s.alt}
-                      width={1913}
-                      height={911}
+                      width={s.width}
+                      height={s.height}
                       sizes="(max-width: 1200px) 100vw, 1120px"
                     />
                   </div>
@@ -653,7 +733,11 @@ export default async function Home() {
             </div>
             <p className="pricing-note">
               Billed through Shopify with your existing subscription — no card
-              details entered anywhere else.
+              details entered anywhere else. See how pricing stacks up in our{" "}
+              <Link href="/vs/shopify-precious-metals-apps" style={{ color: "var(--gold)", borderBottom: "1px solid var(--gold-deep)" }}>
+                2026 Shopify precious metals app comparison
+              </Link>
+              .
             </p>
           </div>
         </section>
@@ -672,7 +756,9 @@ export default async function Home() {
               ))}
             </div>
             <p className="faq-more">
-              More questions? <Link href="/docs#faq">Read the full docs</Link>
+              More questions? <Link href="/docs#faq">Read the full docs</Link>{" "}
+              or test formulas in the{" "}
+              <Link href="/calculator">online pricing calculator</Link>.
             </p>
           </div>
         </section>
@@ -709,18 +795,22 @@ export default async function Home() {
             <Image src="/images/logo.png" alt="" width={22} height={22} />
             MetalRate Sync
           </span>
-          <a href="#features">Features</a>
-          <a href="#pricing">Pricing</a>
-          <Link href="/calculator">Calculator</Link>
+          <div className="footer-links">
+            <Link href="/features">Features</Link>
+            <Link href="/vs">Comparisons</Link>
+            <Link href="/guides">Guides</Link>
+            <Link href="/calculator">Calculator</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/docs">Docs</Link>
-          <Link href="/blog">Blog</Link>
-          <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
+            <a href="#pricing">Pricing</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </div>
           <span className="footer-tag">
             Built for people who sell metal by weight. ©{" "}
-            {new Date().getFullYear()} MetalRate Sync · listed on the Shopify
-            App Store as <strong>Ounce: MetalRate Sync</strong>
+            {new Date().getFullYear()} Water Developments · listed on the
+            Shopify App Store as <strong>Ounce: MetalRate Sync</strong>
           </span>
         </div>
       </footer>
