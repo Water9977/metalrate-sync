@@ -19,6 +19,18 @@ Last updated: 2026-10-20 — **backend migrated to a new Railway account after t
 
 ---
 
+## 📡 2026-11-18 — rate provider (MetalPriceAPI) is on the Free plan: daily data, 100 requests/month
+
+- Measured: production key works for USD and JPY base currencies; `/v1/usage` (free to call, does not use quota) shows **plan Free, used 2 of 100** on day 18, and those 2 were my own test calls, so the app made no provider calls this period. The app only calls the provider when someone loads a page that needs rates, so an idle app costs nothing.
+- Docs (metalpriceapi.com): **Free = daily updates**, Essential $5/mo = 1,000 req/mo with 30-minute updates, Basic $12 = 10,000 req/mo with 10-minute updates.
+- [ ] **Before any customer relies on intraday prices, move to Essential ($5/mo).** On Free the provider value changes once a day (the timestamp we saw was the previous day's 23:59 UTC), so "automatic sync up to 5x a day" on Pro reprices to the same number most runs. Marketing says "live rates" and Pro sells on sync frequency, so this is a claim-accuracy issue, not just cost. First trial likely to convert: goldglowchannel (trial ends about 2026-11-24).
+- [ ] If staying on Free for now: set the `RATE_TTL_MINUTES` Railway variable to `1440` (24h). Today's 480 (8h) spends ~3 calls/day/currency (~90/month, nearly the whole quota for ONE currency) to re-fetch a value that only changes daily. 24h is ~30/month/currency. Trade-off: new daily values are picked up up to a day later. Needs a redeploy of the service variable; not done yet.
+- [ ] Add logging on the silent provider-failure fallback in `rates.server.ts` (still open since 2026-08): if the quota runs out the app quietly serves stale rates.
+- Note: the earlier "quota could run out" warning (2026-11-18, same day) overstated today's risk. Current usage is ~0; it only becomes real as active stores and currencies grow.
+- `/v1/usage` could back a small health check: alert at 80% of quota.
+
+---
+
 ## 🔎 2026-10-24 — SEO / App Store ranking (measured, see architecture.md)
 
 Measured today: App Store search position for our app. **#1 only for our own brand ("metalrate"); NOT in the top 24 for "gold price sync", "gold price", "spot price", "metal price", "jewelry pricing".** Lighthouse (local, v13.5): mobile 89/96/100/100, desktop 97/96/96/100 (performance/accessibility/best-practices/SEO). 0 reviews on the listing.
@@ -29,9 +41,9 @@ Measured today: App Store search position for our app. **#1 only for our own bra
 - [x] **Website content, 2 posts written 2026-10-24** (not yet pushed): /blog, "How to update gold prices on Shopify automatically", "How to price jewelry by weight on Shopify"; added to the sitemap. A third post is optional.
 - [x] **New screenshots uploaded 2026-10-25** (user-reported; image content not independently checked). Original item: 4-6 images at 1600x900; the ChatGPT prompt and per-image briefs are in [research/chatgpt-listing-images-prompt.md](research/chatgpt-listing-images-prompt.md). Rules: no pricing/reviews/outcome claims, no personal data, no browser chrome.
 - [x] Link-in-text accessibility fixed (the new ticker note link now underlined). Also fixed an existing mobile bug: /docs scrolled sideways on phones because the weight-units list could not wrap. Mobile speed score varies between runs (89 in one, LCP breakdown in another showed under 1s), so no speed change was made.
-- [ ] **Fix the truncated search-result title tag**: the listing's title tag is cut mid-word ("...platinum, and pallad") and its meta description is still the old text. Proposed (if the listing form has title-tag/meta fields): title `Ounce: MetalRate Sync - Live gold & silver price updater` (56 chars), meta `Automatically update Shopify prices from live gold, silver, platinum and palladium rates. Preview every change first. 14-day free trial.` (136 chars).
-- [ ] **Push the website changes** (built and checked locally, uncommitted).
-- [ ] Re-measure the same App Store searches around 2026-11-08 to 2026-11-22 (2-4 weeks after the 2026-10-25 listing edit), and compare to the 2026-10-24 baseline in architecture.md.
+- [ ] **Fix the truncated search-result title tag / subtitle & stale screenshots (still live as of 2026-11-27)**: the live listing's app card subtitle is still `Automatic pricing from live gold, silver, platinum, and pallad` (62 chars, truncated mid-word in `<title>`), only the 4 old screenshots exist (no Preview/History/Ticker), `App Documentation` points to `/#features` instead of `/docs`, and plans show lowercase `starter`/`pro`. Fix in Dev Dashboard using [research/listing-update-2026-10-24.md](research/listing-update-2026-10-24.md).
+- [x] **Website SEO & app-truth overhaul completed (2026-11-28, commits `9e7df61`, `1e49b5d`, `8c896df`)**: fixed security headers, sitemap, compressed hero/logo PNGs, removed sitewide `SoftwareApplication` + 5 mismatched/hidden `FAQPage` schemas + fixed 2 broken `BreadcrumbList` URLs, wired full nav/footer across all 20 routes (0 orphan hubs), aligned all app-truth claims (`write_products` + `write_app_proxy`, `/ ozt` ticker, 7 fixed presets, `variant_id` CSV, batched `productVariantsBulkUpdate` + Bulk Ops >2,000), updated 2026 competitor facts (`Gold Feed` $50/3.5★, `Metal Updater` 3.6★, `nFusion`, `JewelSync`, `MetalIQ`, `KaratSync`, `Red Fox`, `GoldPricer`), and expanded all blog/vs/guide/feature pages (`1,501–1,544` words on articles, `0/0/0/0` on `page_checks.py` across all 20 routes).
+- [x] **Re-measured App Store & Google SERP baseline (2026-11-27)**: Shopify App Store `#1` `metalrate`, `#2` `metalpriceapi`, `#8` `bullion`, `#12` `metal price`, `#13` `spot price`, `#19` `jewelry pricing`, `#26` (`#22` organic) `gold price`, absent top 24 on `gold price sync` & `bullion price`. Google SERP: `#3` for `best shopify app for live gold rates` (`/vs/best-shopify-gold-rate-apps`). Ahrefs Keyword Generator hit Cloudflare Turnstile; Semrush MCP had 0 API units; free Google Autocomplete captured.
 
 ---
 
