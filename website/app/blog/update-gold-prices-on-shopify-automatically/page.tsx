@@ -259,6 +259,7 @@ export default function Post() {
               width={1918}
               height={903}
               sizes="(max-width: 820px) 100vw, 712px"
+              priority
             />
           </div>
           <figcaption style={{ marginTop: "10px", fontSize: "13px", color: "var(--muted)" }}>

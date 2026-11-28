@@ -332,6 +332,7 @@ export default function ShopifyAppsComparisonPage() {
               width={1912}
               height={910}
               sizes="(max-width: 820px) 100vw, 712px"
+              priority
             />
           </div>
           <figcaption style={{ marginTop: "10px", fontSize: "13px", color: "var(--muted)" }}>
@@ -444,10 +445,11 @@ export default function ShopifyAppsComparisonPage() {
           body-level App Embed block in its <code>Metal Rate Ticker</code>{" "}
           extension (total JS + CSS assets under 12 KB), allowing older themes
           to render a scrolling marquee or static rate cards without manual
-          Liquid edits. Merchants can match ticker background, text, border,
-          and accent colors directly inside the theme editor, set marquee loop
-          speeds, or show static cards if preferred. If your store sells bullion
-          alongside jewelry, pair that ticker check with our{" "}
+          Liquid edits. Merchants can match ticker background, text, accent, and
+          up/down change colors directly inside the theme editor, set marquee
+          loop speeds (10&ndash;90 seconds), toggle which metals or percent
+          changes appear, or switch to static cards if preferred. If your store
+          sells bullion alongside jewelry, pair that ticker check with our{" "}
           <Link href="/guides/sell-gold-silver-bullion-shopify">
             bullion dealer setup guide
           </Link>{" "}

@@ -482,6 +482,7 @@ export default async function JewelryPricingFormulaGuidePage() {
               width={1913}
               height={911}
               sizes="(max-width: 820px) 100vw, 712px"
+              priority
             />
           </div>
           <figcaption style={{ marginTop: "10px", fontSize: "13px", color: "var(--muted)" }}>

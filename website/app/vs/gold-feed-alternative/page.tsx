@@ -341,6 +341,7 @@ export default function GoldFeedAlternativePage() {
               width={1912}
               height={910}
               sizes="(max-width: 820px) 100vw, 712px"
+              priority
             />
           </div>
           <figcaption style={{ marginTop: "10px", fontSize: "13px", color: "var(--muted)" }}>
@@ -385,10 +386,9 @@ export default function GoldFeedAlternativePage() {
           </li>
           <li>
             <strong>Verify stop-loss thresholds per formula:</strong> Confirm
-            your <code>stopLossPerGram</code> rate floors reflect current
-            replacement cost in your store&apos;s currency (for example, USD or
-            INR) so downward market spikes hold current prices instead of
-            repricing at a loss.
+            your per-gram stop-loss floors reflect current replacement cost in
+            your store&apos;s currency (for example, USD or INR) so downward
+            market spikes hold current prices instead of repricing at a loss.
           </li>
           <li>
             <strong>Check storefront rate ticker placement:</strong> If you used
