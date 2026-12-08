@@ -54,6 +54,13 @@ const breadcrumbsJsonLd = {
 
 const GUIDES = [
   {
+    slug: "shopify-gold-jewellery-pricing-india",
+    title: "Shopify Gold Jewellery Pricing in India: 22K 916, Wastage & 3% GST",
+    description:
+      "Operational manual for Indian jewellery brands selling in INR: BIS 916 hallmark factors, per-10g and tola/vori conversions, making charges, 3% GST, and live spot vs. IBJA/MCX manual desk rates.",
+    cta: "Read India Jewellery Pricing Guide",
+  },
+  {
     slug: "sell-gold-silver-bullion-shopify",
     title: "How to Sell Gold & Silver Bullion on Shopify (2026 Guide)",
     description:

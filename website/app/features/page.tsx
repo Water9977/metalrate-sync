@@ -64,6 +64,20 @@ const FEATURES = [
     cta: "Explore Bullion Repricing",
   },
   {
+    slug: "silver-price-sync",
+    title: "Shopify Silver Price Sync (925 Sterling & 999 Bullion)",
+    description:
+      "Configure separate silver formulas for lightweight 925 rings, heavy silverware or chains, and 999 silver bars with making charges, minimum change filters, and GST/tax rules.",
+    cta: "Explore Silver Price Sync",
+  },
+  {
+    slug: "gold-price-drop-protection",
+    title: "Gold Price Drop Protection & Per-Gram Stop-Loss Floors",
+    description:
+      "Shield physical bullion and jewelry acquisition costs when market spot plunges steeply using per-gram stop-loss thresholds, locked preview snapshots, and clear audit skips.",
+    cta: "Explore Price Drop Protection",
+  },
+  {
     slug: "storefront-ticker",
     title: "Live Precious Metal Spot Rates Ticker for Themes",
     description:
@@ -294,7 +308,12 @@ export default function FeaturesIndexPage() {
               <tr>
                 <td><strong>Bullion &amp; Stop-Loss</strong></td>
                 <td>Per-gram spot floor skips downward repricing when spot dips</td>
-                <td><Link href="/features/bullion-repricing">Bullion Repricing</Link></td>
+                <td><Link href="/features/bullion-repricing">Bullion Repricing</Link> &amp; <Link href="/features/gold-price-drop-protection">Drop Protection</Link></td>
+              </tr>
+              <tr>
+                <td><strong>Silver 925 &amp; 999 Sync</strong></td>
+                <td>Dedicated silver jewelry, silverware, and bullion bar formulas</td>
+                <td><Link href="/features/silver-price-sync">Silver Price Sync</Link></td>
               </tr>
               <tr>
                 <td><strong>Storefront Ticker</strong></td>

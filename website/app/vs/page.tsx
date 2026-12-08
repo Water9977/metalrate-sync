@@ -71,6 +71,12 @@ const COMPARISONS = [
     description:
       "An objective side-by-side breakdown comparing Gold Feed Inc. ($50/mo) and MetalRate Sync ($30-$50/mo), plus exact migration steps using variant_id CSV templates.",
   },
+  {
+    slug: "gpe-alternative",
+    title: "GPE: Live Gold Price Editor Alternative for Shopify",
+    description:
+      "Side-by-side comparison of GPE ($15.99-$39.99/mo) and MetalRate Sync ($30-$50/mo): dry-run preview diffs, POS sync vs. self-serve theme setup, diamond slabs, and CSV import.",
+  },
 ];
 
 export default function ComparisonsIndexPage() {

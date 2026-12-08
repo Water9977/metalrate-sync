@@ -18,7 +18,7 @@
 2. **Jewelry Manufacturers & Retailers:** Selling rings, chains, and bracelets priced by weight, karat purity, wastage, making charges, markup, and tax.
 
 ## Interactive Website Tool
-- **Standalone Online Pricing Calculator:** https://metalratesync.com/calculator (Free browser tool for estimating USD spot prices across Gold, Silver, Platinum, Palladium, 9 alloy presets, Grams/Troy Ounces/Tola/Pennyweight, making charges, wastage %, and markup %. Additional app-only features such as Vori weight conversion, Tax %, price rounding steps, `.99` endings, minimum change thresholds, and stop-loss floors live inside the Shopify app.)
+- **Standalone Online Pricing Calculator:** https://metalratesync.com/calculator (Free browser tool for estimating Gold, Silver, Platinum, and Palladium prices in USD, INR, GBP, EUR, CAD, AUD, or AED with editable FX or custom per-gram IBJA/MCX overrides, 10 alloy presets including 22K 916 & Sterling 925, Grams/Troy Ounces/Tola/Vori/Pennyweight, flat/per-gram/% making charges, wastage %, markup %, and Tax / GST %. Additional app-only features such as price rounding steps, `.99` endings, minimum change thresholds, stop-loss floors, preview snapshots, and bulk CSV automation live inside the Shopify app.)
 
 ## The In-App Pricing Formula Engine
 1. `metalValue = weightGrams × purityFactor × ratePerGram`
@@ -45,12 +45,16 @@
 - **Homepage:** https://metalratesync.com/
 - **Features Hub:** https://metalratesync.com/features
 - **Bullion Repricing & Stop-Loss:** https://metalratesync.com/features/bullion-repricing
+- **Silver Price Sync (925 & 999):** https://metalratesync.com/features/silver-price-sync
+- **Gold Price Drop Protection:** https://metalratesync.com/features/gold-price-drop-protection
 - **Storefront Ticker:** https://metalratesync.com/features/storefront-ticker
 - **Comparisons Hub:** https://metalratesync.com/vs
 - **Best Shopify Gold Rate Apps:** https://metalratesync.com/vs/best-shopify-gold-rate-apps
 - **Shopify Precious Metals Apps Benchmark:** https://metalratesync.com/vs/shopify-precious-metals-apps
 - **Gold Feed Inc Alternative:** https://metalratesync.com/vs/gold-feed-alternative
+- **GPE Alternative:** https://metalratesync.com/vs/gpe-alternative
 - **Guides Hub:** https://metalratesync.com/guides
+- **India Gold Jewellery Pricing (916, INR, 3% GST):** https://metalratesync.com/guides/shopify-gold-jewellery-pricing-india
 - **Sell Gold & Silver Bullion on Shopify:** https://metalratesync.com/guides/sell-gold-silver-bullion-shopify
 - **Commercial Jewelry Pricing Formula:** https://metalratesync.com/guides/jewelry-pricing-formula
 - **Live Pricing Calculator:** https://metalratesync.com/calculator

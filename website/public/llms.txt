@@ -3,7 +3,8 @@
 > MetalRate Sync, built by Water Developments, is a Shopify application for automatically updating precious metal product prices (Gold, Silver, Platinum, Palladium) from live spot rates. Designed for bullion dealers and by-weight jewelry merchants.
 
 ## Core Capabilities
-- [Automated Bullion Repricing & Stop-Loss](https://metalratesync.com/features/bullion-repricing): Live spot rate sync for Gold, Silver, Platinum, and Palladium, plus per-gram stop-loss floors on pricing formulas.
+- [Automated Bullion Repricing & Stop-Loss](https://metalratesync.com/features/bullion-repricing): Live spot rate sync for Gold, Silver, Platinum, and Palladium, per-gram stop-loss floors on pricing formulas, and [gold price drop protection](https://metalratesync.com/features/gold-price-drop-protection).
+- [Silver Price Sync (925 & 999)](https://metalratesync.com/features/silver-price-sync): Dedicated Shopify silver pricing automation for sterling 925 jewelry, silverware, and fine bullion.
 - [Preview Before Commit](https://metalratesync.com/docs#preview-sync): Interactive dry-run preview showing current price, new price, and % change for every variant before anything writes to Shopify.
 - [Per-Variant Audit Trail](https://metalratesync.com/docs#history): Logs every sync run (manual or scheduled) per variant with the exact rate snapshot used.
 - [Weight-Based Jewelry Formulas](https://metalratesync.com/docs#formulas): 7 built-in purity presets (24K 0.999, 22K 0.916, 18K 0.750, 14K 0.585, 10K 0.417, Sterling 925 0.925, Bullion .9999 1.0), plus wastage %, making charges, markup, tax %, rounding, and `.99` endings.
@@ -14,13 +15,15 @@
 - [Homepage](https://metalratesync.com/): Official overview, pricing, screenshots, and walkthrough videos.
 - [Shopify App Store](https://apps.shopify.com/metalrate-sync): Install Ounce: MetalRate Sync with a 14-day free trial.
 - [Features Hub](https://metalratesync.com/features): Overview of bullion repricing, stop-loss protection, bulk sync, and storefront ticker.
-- [Live Pricing Calculator](https://metalratesync.com/calculator): Standalone online gold, silver, platinum, and palladium jewelry pricing calculator.
+- [Live Pricing Calculator](https://metalratesync.com/calculator): Standalone online gold, silver, platinum, and palladium jewelry pricing calculator supporting USD, INR, GBP, EUR, CAD, AUD, AED, custom desk rate overrides, Vori/Tola weights, and Tax / GST %.
 - [Documentation & Setup Guide](https://metalratesync.com/docs): Quick start, formulas, weight units, CSV bulk import, ticker setup, and FAQ.
 - [App Comparisons](https://metalratesync.com/vs): Benchmarks and comparisons of Shopify precious metal pricing apps.
 - [Best Shopify Apps for Live Gold Rates](https://metalratesync.com/vs/best-shopify-gold-rate-apps): Buyer decision guide for bullion and jewelry stores.
 - [Shopify Precious Metals Apps Benchmark](https://metalratesync.com/vs/shopify-precious-metals-apps): Side-by-side matrix of Shopify precious metals pricing apps.
 - [Gold Feed Inc Alternative](https://metalratesync.com/vs/gold-feed-alternative): Migration guide and comparison against Gold Feed Inc.
+- [GPE Live Gold Price Editor Alternative](https://metalratesync.com/vs/gpe-alternative): Side-by-side comparison of GPE vs. MetalRate Sync.
 - [Precious Metals Guides](https://metalratesync.com/guides): Operational playbooks for bullion dealers and jewelry merchants.
+- [India Gold Jewellery Pricing Guide (INR, 916, 3% GST)](https://metalratesync.com/guides/shopify-gold-jewellery-pricing-india): Complete Shopify guide for 22K 916 hallmark jewelry, 10g/tola weights, making charges, GST, and IBJA/MCX manual rate workflows.
 - [How to Sell Bullion on Shopify](https://metalratesync.com/guides/sell-gold-silver-bullion-shopify): Payment gateways, insured shipping, and compliance guide.
 - [Commercial Jewelry Pricing Formula](https://metalratesync.com/guides/jewelry-pricing-formula): Reference guide to metal value, wastage, making charges, and markup.
 - [Blog](https://metalratesync.com/blog): Articles on automated Shopify gold pricing, weight units, making charges, and karat purity.
