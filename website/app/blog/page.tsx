@@ -88,7 +88,7 @@ export default function BlogIndex() {
         </p>
 
         <h2>Published Playbooks &amp; Tutorials</h2>
-        {POSTS.map((p) => (
+        {[...POSTS].reverse().map((p) => (
           <section key={p.slug} style={{ marginBottom: "28px" }}>
             <h3 style={{ fontSize: "1.25rem", marginBottom: "8px" }}>
               <Link href={`/blog/${p.slug}`}>{p.title}</Link>

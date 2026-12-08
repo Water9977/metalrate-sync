@@ -9,7 +9,7 @@
 - [Per-Variant Audit Trail](https://metalratesync.com/docs#history): Logs every sync run (manual or scheduled) per variant with the exact rate snapshot used.
 - [Weight-Based Jewelry Formulas](https://metalratesync.com/docs#formulas): 7 built-in purity presets (24K 0.999, 22K 0.916, 18K 0.750, 14K 0.585, 10K 0.417, Sterling 925 0.925, Bullion .9999 1.0), plus wastage %, making charges, markup, tax %, rounding, and `.99` endings.
 - [Storefront Rate Ticker](https://metalratesync.com/features/storefront-ticker): Lightweight (~11.7KB) Shopify Theme App Extension displaying per troy ounce (`/ ozt`) spot rates on Online Store 2.0 and vintage themes via Shopify App Proxy (`write_app_proxy`).
-- [SKU-Optional CSV Bulk Import](https://metalratesync.com/docs#bulk-import): Matches exported catalog spreadsheets by `variant_id` first, then `sku` fallback, with Shopify Bulk Operations API support for catalogs above 2,000 variants.
+- [SKU-Optional CSV Bulk Import](https://metalratesync.com/features/bulk-price-import): Matches exported catalog spreadsheets by `variant_id` first, then `sku` fallback, with Shopify Bulk Operations API support for catalogs above 2,000 variants.
 
 ## Quick Links
 - [Homepage](https://metalratesync.com/): Official overview, pricing, screenshots, and walkthrough videos.
@@ -22,9 +22,12 @@
 - [Shopify Precious Metals Apps Benchmark](https://metalratesync.com/vs/shopify-precious-metals-apps): Side-by-side matrix of Shopify precious metals pricing apps.
 - [Gold Feed Inc Alternative](https://metalratesync.com/vs/gold-feed-alternative): Migration guide and comparison against Gold Feed Inc.
 - [GPE Live Gold Price Editor Alternative](https://metalratesync.com/vs/gpe-alternative): Side-by-side comparison of GPE vs. MetalRate Sync.
+- [JewelSync Alternative](https://metalratesync.com/vs/jewelsync-alternative): Side-by-side comparison of JewelSync (KLYX) vs. MetalRate Sync.
 - [Precious Metals Guides](https://metalratesync.com/guides): Operational playbooks for bullion dealers and jewelry merchants.
 - [India Gold Jewellery Pricing Guide (INR, 916, 3% GST)](https://metalratesync.com/guides/shopify-gold-jewellery-pricing-india): Complete Shopify guide for 22K 916 hallmark jewelry, 10g/tola weights, making charges, GST, and IBJA/MCX manual rate workflows.
 - [How to Sell Bullion on Shopify](https://metalratesync.com/guides/sell-gold-silver-bullion-shopify): Payment gateways, insured shipping, and compliance guide.
 - [Commercial Jewelry Pricing Formula](https://metalratesync.com/guides/jewelry-pricing-formula): Reference guide to metal value, wastage, making charges, and markup.
-- [Blog](https://metalratesync.com/blog): Articles on automated Shopify gold pricing, weight units, making charges, and karat purity.
+- [Blog](https://metalratesync.com/blog): Articles on automated Shopify gold pricing, weight units, making charges, karat purity, FX/GST, and API build-vs-buy decisions.
+- [US vs India Gold Rates on Shopify](https://metalratesync.com/blog/usa-vs-india-gold-rate-shopify-multi-currency): How USD/INR FX, import duty, and 3% GST shape cross-border jewelry pricing.
+- [Gold Rate API vs Shopify Sync App](https://metalratesync.com/blog/gold-spot-api-vs-shopify-app): Engineering build-vs-buy breakdown for MetalPriceAPI, MCX, and IBJA vs. managed sync.
 - [Full LLM Reference](https://metalratesync.com/llms-full.txt): Detailed technical and product specification reference for AI assistants.

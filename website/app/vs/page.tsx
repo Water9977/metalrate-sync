@@ -77,6 +77,12 @@ const COMPARISONS = [
     description:
       "Side-by-side comparison of GPE ($15.99-$39.99/mo) and MetalRate Sync ($30-$50/mo): dry-run preview diffs, POS sync vs. self-serve theme setup, diamond slabs, and CSV import.",
   },
+  {
+    slug: "jewelsync-alternative",
+    title: "JewelSync Alternative for Shopify: JewelSync vs. MetalRate Sync",
+    description:
+      "Compare JewelSync by KLYX ($9.99-$49.99/mo) vs. MetalRate Sync ($30-$50/mo) across diamond carats, storefront tickers, trials, Palladium, and audit trails.",
+  },
 ];
 
 export default function ComparisonsIndexPage() {

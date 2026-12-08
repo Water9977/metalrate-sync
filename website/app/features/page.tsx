@@ -78,6 +78,13 @@ const FEATURES = [
     cta: "Explore Price Drop Protection",
   },
   {
+    slug: "bulk-price-import",
+    title: "Bulk CSV Price Import Without SKUs (variant_id + Bulk Ops)",
+    description:
+      "Onboard thousands of variants using permanent Shopify variant_id CSV spreadsheets in grams, tola, vori, troy oz, or dwt—without SKU churn or 429 API timeouts.",
+    cta: "Explore Bulk CSV Import",
+  },
+  {
     slug: "storefront-ticker",
     title: "Live Precious Metal Spot Rates Ticker for Themes",
     description:
@@ -319,6 +326,11 @@ export default function FeaturesIndexPage() {
                 <td><strong>Storefront Ticker</strong></td>
                 <td>~11.7KB / ozt banner for OS 2.0 &amp; vintage App Embeds</td>
                 <td><Link href="/features/storefront-ticker">Storefront Ticker</Link></td>
+              </tr>
+              <tr>
+                <td><strong>Bulk CSV Onboarding</strong></td>
+                <td>Matches <code>variant_id</code> first (no SKUs required), Bulk Ops &gt;2,000 variants</td>
+                <td><Link href="/features/bulk-price-import">Bulk CSV Price Import</Link></td>
               </tr>
               <tr>
                 <td><strong>Weight Units</strong></td>

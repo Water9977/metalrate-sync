@@ -47,18 +47,22 @@
 - **Bullion Repricing & Stop-Loss:** https://metalratesync.com/features/bullion-repricing
 - **Silver Price Sync (925 & 999):** https://metalratesync.com/features/silver-price-sync
 - **Gold Price Drop Protection:** https://metalratesync.com/features/gold-price-drop-protection
+- **SKU-Optional Bulk CSV Import:** https://metalratesync.com/features/bulk-price-import
 - **Storefront Ticker:** https://metalratesync.com/features/storefront-ticker
 - **Comparisons Hub:** https://metalratesync.com/vs
 - **Best Shopify Gold Rate Apps:** https://metalratesync.com/vs/best-shopify-gold-rate-apps
 - **Shopify Precious Metals Apps Benchmark:** https://metalratesync.com/vs/shopify-precious-metals-apps
 - **Gold Feed Inc Alternative:** https://metalratesync.com/vs/gold-feed-alternative
 - **GPE Alternative:** https://metalratesync.com/vs/gpe-alternative
+- **JewelSync Alternative:** https://metalratesync.com/vs/jewelsync-alternative
 - **Guides Hub:** https://metalratesync.com/guides
 - **India Gold Jewellery Pricing (916, INR, 3% GST):** https://metalratesync.com/guides/shopify-gold-jewellery-pricing-india
 - **Sell Gold & Silver Bullion on Shopify:** https://metalratesync.com/guides/sell-gold-silver-bullion-shopify
 - **Commercial Jewelry Pricing Formula:** https://metalratesync.com/guides/jewelry-pricing-formula
 - **Live Pricing Calculator:** https://metalratesync.com/calculator
 - **Blog Hub:** https://metalratesync.com/blog
+- **US vs. India Gold Rates on Shopify:** https://metalratesync.com/blog/usa-vs-india-gold-rate-shopify-multi-currency
+- **Gold Spot API vs. Shopify Sync App:** https://metalratesync.com/blog/gold-spot-api-vs-shopify-app
 - **Documentation — Quick Start:** https://metalratesync.com/docs#quick-start
 - **Documentation — Formulas:** https://metalratesync.com/docs#formulas
 - **Documentation — Bulk Import:** https://metalratesync.com/docs#bulk-import

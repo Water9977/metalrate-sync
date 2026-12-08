@@ -44,4 +44,30 @@ export const POSTS: readonly BlogPost[] = [
     date: "2026-11-15",
     dateModified: "2026-11-27",
   },
+  {
+    slug: "usa-vs-india-gold-rate-shopify-multi-currency",
+    title: "US vs India gold rates on Shopify: USD, INR, duty & 3% GST",
+    seoTitle: "US vs India Gold Rates for Shopify Jewelry Sync | MetalRate",
+    description:
+      "Learn why US COMEX spot diverges from Indian retail gold rates due to USD/INR exchange, duty, and 3% GST, and how to price Shopify stores accurately.",
+    date: "2026-12-08",
+    dateModified: "2026-12-08",
+  },
+  {
+    slug: "gold-spot-api-vs-shopify-app",
+    title: "Gold price API vs Shopify sync app: engineering build vs buy",
+    seoTitle: "Gold Rate API vs Shopify Sync App: Build vs Buy | MetalRate",
+    description:
+      "Engineering comparison for Shopify founders: building custom MetalPriceAPI, MCX, or IBJA sync scripts vs. managed GraphQL bulk pricing at $30-$50/month.",
+    date: "2026-12-08",
+    dateModified: "2026-12-08",
+  },
 ] as const;
+
+export function getPostBySlug(slug: string): BlogPost {
+  const found = POSTS.find((p) => p.slug === slug);
+  if (!found) {
+    throw new Error(`Unknown blog post slug: ${slug}`);
+  }
+  return found;
+}
